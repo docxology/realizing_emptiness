@@ -1,5 +1,6 @@
 # Developer guides
 
+- [Contributor guidance](AGENTS.md)
 - [Source and package layout](source.md)
 - [Script entry points](scripts.md)
 - [GNN model admission](modeling.md)

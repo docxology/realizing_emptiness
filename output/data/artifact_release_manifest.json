@@ -24,7 +24,7 @@
   "excluded_self_from_hashes": [
     "output/data/artifact_release_manifest.json"
   ],
-  "file_count": 525,
+  "file_count": 526,
   "files": [
     {
       "artifact_id": "artifact_dashboard",
@@ -32,7 +32,7 @@
       "exists": true,
       "kind": "manifest_artifact",
       "path": "output/dashboard/index.html",
-      "sha256": "cebd9dd85ae4de5e825b76118020a8aa44c0ca0feb89fde997945510cdd30cbb"
+      "sha256": "115da86ef50dee652857a2f08707118887a96dc27abe46e5081a0aae4d54efef"
     },
     {
       "artifact_id": "arbitrary_two_qubit_entanglement_audit",
@@ -56,7 +56,7 @@
       "exists": true,
       "kind": "manifest_artifact",
       "path": "output/data/artifact_dashboard_payload.json",
-      "sha256": "cc996e056c167148a811fcb04d59c695d2cce6aee81f13e1febd73f71ea8419a"
+      "sha256": "f4d3cbcbc94cc35ee83ed20c7ad99063d6eb920a6e708a2139d5e28d48f33247"
     },
     {
       "artifact_id": "blackwell_bayes_risk_audit",
@@ -1393,11 +1393,18 @@
       "sha256": "4544e8bdb4433e88f73be127d75d8c990393f0c766d9bcebf8d809105883e281"
     },
     {
-      "bytes": 433,
+      "bytes": 976,
+      "exists": true,
+      "kind": "release_support",
+      "path": "docs/developer/AGENTS.md",
+      "sha256": "6f703d9ac2f5ca9e2ff42fe1240cf1ed77e5e3a35f532d1de6a024596fbbdd3e"
+    },
+    {
+      "bytes": 469,
       "exists": true,
       "kind": "release_support",
       "path": "docs/developer/README.md",
-      "sha256": "324dea9866b4b254ae1eeb8f621dac447532fe7f0ee3e8aec6e5d50e12d3dce3"
+      "sha256": "d9e9ef916a5344825272b75cd43e5c54213649ec6f50fb480af0c422e666af67"
     },
     {
       "bytes": 979,
@@ -1442,11 +1449,11 @@
       "sha256": "991f1e31e9abd160e2398e90a633a5af60bd5ad86f3afeb86076336ddd4b5b42"
     },
     {
-      "bytes": 4887,
+      "bytes": 5548,
       "exists": true,
       "kind": "release_support",
       "path": "docs/developer/scripts.md",
-      "sha256": "ecf7c4aa7a7899e628a6b2a0906fd6d6934dc2165eeaece7cf293e7ad024af73"
+      "sha256": "1a637d365638f8d7cf7edc3ec705f98ed2e7bb3f4c7ec7b16be891ba9cb27165"
     },
     {
       "bytes": 4999,
