@@ -24,7 +24,7 @@
   "excluded_self_from_hashes": [
     "output/data/artifact_release_manifest.json"
   ],
-  "file_count": 526,
+  "file_count": 527,
   "files": [
     {
       "artifact_id": "artifact_dashboard",
@@ -32,7 +32,7 @@
       "exists": true,
       "kind": "manifest_artifact",
       "path": "output/dashboard/index.html",
-      "sha256": "115da86ef50dee652857a2f08707118887a96dc27abe46e5081a0aae4d54efef"
+      "sha256": "b86d85bff7d2a28b289e6d9a90e44a9d6486cc36b5bd0dad4ba50bb81e9bf802"
     },
     {
       "artifact_id": "arbitrary_two_qubit_entanglement_audit",
@@ -56,7 +56,7 @@
       "exists": true,
       "kind": "manifest_artifact",
       "path": "output/data/artifact_dashboard_payload.json",
-      "sha256": "f4d3cbcbc94cc35ee83ed20c7ad99063d6eb920a6e708a2139d5e28d48f33247"
+      "sha256": "c3174c9addd88a54b67abaa9d764ae34d57d7ceab1f047e2da2ae189c0137dff"
     },
     {
       "artifact_id": "blackwell_bayes_risk_audit",
@@ -2805,6 +2805,13 @@
       "kind": "release_support",
       "path": "scripts/AGENTS.md",
       "sha256": "464b76cd6c39bc1aec0500abadf4d9f98458c471f6f6f49a9045a3b2fc1fa699"
+    },
+    {
+      "bytes": 1378,
+      "exists": true,
+      "kind": "release_support",
+      "path": "scripts/README.md",
+      "sha256": "e16c31fdb1727e9930e3a6f0f859e2b9bf3aae8edc869f2ff67dcd710cfff835"
     },
     {
       "bytes": 246,
