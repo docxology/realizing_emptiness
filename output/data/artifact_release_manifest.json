@@ -1246,11 +1246,11 @@
       "sha256": "b177163d700ca5d214d86ee8005e655c1e892139add4420c4e67c830c7d9815d"
     },
     {
-      "bytes": 715,
+      "bytes": 733,
       "exists": true,
       "kind": "release_support",
       "path": "CITATION.cff",
-      "sha256": "93e6c7ea38c481d4a2067a169ff55cda9b5d140f7eea711790bf705ddb266fde"
+      "sha256": "0b7e4f38d402bb2a311fd1f3bf3702af40fe5cee654b90adfc8b0b73d41f63d8"
     },
     {
       "bytes": 1227,
@@ -1470,11 +1470,11 @@
       "sha256": "fc54c5e150a9888940ffc0d8a56817462e6605c2adf9227b8af3252bac9ad233"
     },
     {
-      "bytes": 1241,
+      "bytes": 1451,
       "exists": true,
       "kind": "release_support",
       "path": "docs/developer/sources.md",
-      "sha256": "3eb0a6c4ff81280ef2dcbea12abad1114c0da2655a5833b16c75aaeed6899bab"
+      "sha256": "1f069103fbdef399f5d28d96a38f7f2e5b40c75baad05239834275dc66eb1573"
     },
     {
       "bytes": 2110,
