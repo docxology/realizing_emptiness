@@ -16,8 +16,11 @@ practice-efficacy, or physical-qFEP evidence.
 
 ## Pipeline fit
 
-`generate_formalisms.py` reads `source_manifest.yaml` and verifies the live PDF's
-hash against the pinned `sha256` before building formalisms; the scholarship
-manifest feeds the source matrix and claim-support audits. Both files validate
+`generate_formalisms.py` writes the local PDF check to `source_hash` in
+`output/data/formalism_registry.json`. Look for `ok: true` to confirm that the
+local PDF matched both pinned digests. If the file was absent, `exists` is
+false and `actual_sha256` is null. A digest mismatch also leaves `ok` false.
+The registry can be generated in all three cases. The scholarship manifest
+feeds the source matrix and claim-support audits. Both files validate
 against `../../schemas/source_manifest.schema.json` and
 `../../schemas/scholarship_manifest.schema.json` during `validate_outputs`.
