@@ -38,7 +38,7 @@ verify with the canonical commands in [AGENTS.md](../AGENTS.md).
 | ID | Priority | Scope | Scope detail and docs |
 | --- | --- | --- | --- |
 | re-doc-1 | Done (v1.1.0) | Composer now emits resolving figure paths and hydration rebases them for rendering; strict validation checks image files. | Docs: [manuscript guide](manuscript/README.md), [release validation](release-validation.md). |
-| re-doc-2 | Done (v1.1.0) | Python support is bounded to 3.10-3.14 with a frozen dependency lock and CI matrix. A separate GitVault environment preserves the original local environment. | Docs: [running the chain](running-the-chain.md), `pyproject.toml`. |
+| re-doc-2 | Done (v1.1.0) | Python support is bounded to 3.10-3.14 with a frozen dependency lock and CI matrix. A separate verification environment preserves the original local environment. | Docs: [running the chain](running-the-chain.md), `pyproject.toml`. |
 | re-doc-3 | Done (2026-08-31) | Render `--project` qualifier conflicted across README/AGENTS/running-the-chain; one canonical statement now lives in docs/running-the-chain.md. | Docs: [docs/running-the-chain.md](running-the-chain.md). |
 | re-doc-4 | Done (2026-08-31) | README lacked an orientation ladder (state / next actions / canonical pointers) and never linked TODO.md; added "State right now" section and canonical-command pointer to AGENTS.md. | Docs: [README.md](../README.md), [AGENTS.md](../AGENTS.md). |
 | re-doc-5 | Done (2026-08-31) | AGENTS.md pointed to nonexistent ../projects/AGENTS.md from the standalone checkout; fixed to name the template-mirror location conditionally. | Docs: [AGENTS.md](../AGENTS.md). |
