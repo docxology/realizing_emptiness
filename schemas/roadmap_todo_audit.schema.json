@@ -7,6 +7,23 @@
   "properties": {
     "schema": {"const": "realizing_emptiness.roadmap_todo_audit.v1"},
     "todo_row_count": {"type": "integer", "minimum": 1},
+    "todo_rows": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["line", "todo_id", "status", "scope", "matched_implemented_ids", "matched_blocked_classes"],
+        "properties": {
+          "line": {"type": "integer"},
+          "todo_id": {"type": "string"},
+          "status": {"type": "string"},
+          "scope": {"type": "string"},
+          "matched_implemented_ids": {"type": "array", "items": {"type": "string"}},
+          "matched_blocked_classes": {"type": "array", "items": {"type": "string"}}
+        },
+        "additionalProperties": false
+      }
+    },
     "implemented_roadmap_count": {"type": "integer", "minimum": 1},
     "future_roadmap_count": {"type": "integer", "minimum": 1},
     "stale_future_rows": {"type": "array", "maxItems": 0},

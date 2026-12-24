@@ -97,6 +97,23 @@ def _normalise(text: str) -> str:
     return re.sub(r"\s+", " ", text.lower().replace("_", " ").replace("-", " ")).strip()
 
 
+def _checklist_record(line_number: int, stripped: str, mark: str, body: str) -> dict[str, str]:
+    label_match = re.match(r"^\*\*(?P<label>[^*]+)\*\*", body)
+    todo_id = ""
+    if label_match:
+        todo_id = next(
+            (part.strip() for part in label_match.group("label").split("—") if part.strip()),
+            "",
+        )
+    return {
+        "line": str(line_number),
+        "id": todo_id,
+        "status": "done" if mark.lower() == "x" else "todo",
+        "scope": body.strip(),
+        "raw": stripped,
+    }
+
+
 def _todo_records(text: str) -> list[dict[str, str]]:
     records: list[dict[str, str]] = []
     in_backlog = False
@@ -104,6 +121,17 @@ def _todo_records(text: str) -> list[dict[str, str]]:
         stripped = line.strip()
         if stripped.startswith("## "):
             in_backlog = stripped.lower().startswith("## backlog")
+            continue
+        checklist_match = re.match(r"^[-*] \[(?P<mark>[ xX])\]\s+(?P<body>.+)$", stripped)
+        if checklist_match:
+            records.append(
+                _checklist_record(
+                    line_number,
+                    stripped,
+                    checklist_match.group("mark"),
+                    checklist_match.group("body"),
+                )
+            )
             continue
         if not in_backlog:
             continue
@@ -173,6 +201,7 @@ def build_roadmap_todo_audit(project_root: Path) -> dict[str, Any]:
     stale_future_rows = []
     blocked_rows = []
     blocked_violations = []
+    todo_rows = []
     achieved_terms = ("implemented", "achieved", "validated", "complete", "done", "passes")
     for record in records:
         searchable = _normalise(" ".join([record.get("id", ""), record.get("status", ""), record.get("scope", "")]))
@@ -195,6 +224,7 @@ def build_roadmap_todo_audit(project_root: Path) -> dict[str, Any]:
             "matched_implemented_ids": matched_implemented,
             "matched_blocked_classes": blocked_matches,
         }
+        todo_rows.append(row)
         if matched_implemented and future_like:
             stale_future_rows.append(row)
         if blocked_matches:
@@ -219,6 +249,7 @@ def build_roadmap_todo_audit(project_root: Path) -> dict[str, Any]:
     return {
         "schema": "realizing_emptiness.roadmap_todo_audit.v1",
         "todo_row_count": len(records),
+        "todo_rows": todo_rows,
         "implemented_roadmap_count": len(implemented_ids),
         "future_roadmap_count": len(future_ids),
         "stale_future_rows": stale_future_rows,

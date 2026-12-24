@@ -53,6 +53,7 @@ from simulation.quantum_surrogates import (
     build_sheaf_contextuality_obstruction_audit,
     build_sparse_boundary_screen_scaling_audit,
     build_thermodynamic_channel_cost_audit,
+    validate_quantum_trajectory_inputs,
 )
 from simulation.qrf_env import boundary_channel_ledger, boundary_indistinguishability_audit, default_deployments, score_deployment, simulate_boundary_trajectory
 from simulation.sensitivity import build_sensitivity_grid, compare_sensitivity_point, write_sensitivity_grid
@@ -249,6 +250,19 @@ def test_quantum_trajectory_unraveling_controls_and_replay() -> None:
     assert all(row["passes"] is True for row in payload["invalid_controls"])
     assert "not empirical" in payload["claim_boundary"]
     assert "not a physical qFEP" in payload["claim_boundary"]
+
+
+def test_quantum_trajectory_input_validation_rejects_malformed_inputs() -> None:
+    hamiltonian = np.diag([1.0, -1.0, 1.0, -1.0]).astype(complex)
+    rates = np.array([0.0, 0.2])
+    jump_operators = [np.eye(4, dtype=complex)]
+    validate_quantum_trajectory_inputs(hamiltonian, rates, jump_operators)
+    with pytest.raises(ValueError, match="nonnegative"):
+        validate_quantum_trajectory_inputs(hamiltonian, np.array([-0.1]), jump_operators)
+    with pytest.raises(ValueError, match="Hermitian"):
+        validate_quantum_trajectory_inputs(hamiltonian + 0.2j * np.eye(4), rates, jump_operators)
+    with pytest.raises(ValueError, match="match the Hamiltonian"):
+        validate_quantum_trajectory_inputs(hamiltonian, rates, [np.ones((2, 3), dtype=complex)])
 
 
 def test_statistical_robustness_audits_are_replayable_and_bounded() -> None:

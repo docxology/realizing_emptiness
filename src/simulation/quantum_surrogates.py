@@ -1042,6 +1042,41 @@ def _trace_distance(first: np.ndarray, second: np.ndarray) -> float:
     return float(0.5 * np.sum(singular_values))
 
 
+def validate_quantum_trajectory_inputs(
+    hamiltonian: np.ndarray,
+    rates: np.ndarray,
+    jump_operators: list[np.ndarray],
+) -> None:
+    """Reject malformed Lindblad unraveling inputs before trajectory sampling."""
+    if hamiltonian.ndim != 2 or hamiltonian.shape[0] != hamiltonian.shape[1]:
+        raise ValueError("Hamiltonian must be a square matrix")
+    if not _matrix_is_hermitian(hamiltonian):
+        raise ValueError("Hamiltonian must be Hermitian")
+    rate_values = np.asarray(rates, dtype=float)
+    if rate_values.ndim != 1 or rate_values.size == 0:
+        raise ValueError("decoherence rates must be a non-empty one-dimensional sequence")
+    if not np.all(np.isfinite(rate_values)) or np.any(rate_values < 0.0):
+        raise ValueError("decoherence rates must be finite and nonnegative")
+    if not jump_operators:
+        raise ValueError("at least one jump operator is required")
+    for operator in jump_operators:
+        operator_array = np.asarray(operator, dtype=complex)
+        if operator_array.ndim != 2 or operator_array.shape != hamiltonian.shape:
+            raise ValueError("jump operators must be square and match the Hamiltonian dimension")
+
+
+def _quantum_trajectory_rejection_error(
+    hamiltonian: np.ndarray,
+    rates: np.ndarray,
+    jump_operators: list[np.ndarray],
+) -> str | None:
+    try:
+        validate_quantum_trajectory_inputs(hamiltonian, rates, jump_operators)
+    except ValueError as error:
+        return str(error)
+    return None
+
+
 def build_quantum_trajectory_unraveling(
     *,
     seed: int | None = None,
@@ -1060,16 +1095,15 @@ def build_quantum_trajectory_unraveling(
     dt = float(total_time / step_count)
     rate_grid = np.array(parameters["rates"], dtype=float)
     hamiltonian = parameters["hamiltonian_z"] * np.kron(SIGMA_Z, IDENTITY_2) + parameters["hamiltonian_zz"] * np.kron(SIGMA_Z, SIGMA_Z)
+    base_jump_operators = [np.kron(SIGMA_Z, IDENTITY_2), np.kron(IDENTITY_2, SIGMA_Z)]
+    validate_quantum_trajectory_inputs(hamiltonian, rate_grid, base_jump_operators)
     psi0 = _bell_state_vector()
     rho0 = _density(psi0)
     rows: list[dict[str, Any]] = []
     jump_count_rows: list[dict[str, Any]] = []
     max_norm_drift = 0.0
     for rate_index, rate in enumerate(rate_grid):
-        operators = [
-            math.sqrt(float(rate)) * np.kron(SIGMA_Z, IDENTITY_2),
-            math.sqrt(float(rate)) * np.kron(IDENTITY_2, SIGMA_Z),
-        ]
+        operators = [math.sqrt(float(rate)) * operator for operator in base_jump_operators]
         damping = sum(operator.conjugate().T @ operator for operator in operators)
         effective_hamiltonian = hamiltonian - 0.5j * damping
         density_sums = [np.zeros((4, 4), dtype=complex) for _ in time_grid]
@@ -1124,21 +1158,28 @@ def build_quantum_trajectory_unraveling(
                     "trace_distance_to_exact": round(_trace_distance(ensemble_rho, exact_rho), 10),
                 }
             )
+    negative_rate_error = _quantum_trajectory_rejection_error(hamiltonian, np.array([-0.1]), base_jump_operators)
+    non_hermitian_error = _quantum_trajectory_rejection_error(
+        hamiltonian + 0.2j * np.eye(4), rate_grid, base_jump_operators
+    )
+    malformed_operator_error = _quantum_trajectory_rejection_error(
+        hamiltonian, rate_grid, [np.ones((2, 3), dtype=complex)]
+    )
     invalid_controls = [
         {
             "id": "negative_rate_rejected",
-            "passes": -0.1 < 0.0,
-            "reason": "Negative stochastic jump rates are rejected before trajectory sampling.",
+            "passes": negative_rate_error is not None,
+            "reason": "Negative stochastic jump rates raise ValueError before trajectory sampling.",
         },
         {
             "id": "non_hermitian_hamiltonian_rejected",
-            "passes": not _matrix_is_hermitian(hamiltonian + 0.2j * np.eye(4)),
-            "reason": "The unraveling requires a Hermitian Hamiltonian input.",
+            "passes": non_hermitian_error is not None,
+            "reason": "A non-Hermitian Hamiltonian raises ValueError before trajectory sampling.",
         },
         {
             "id": "malformed_jump_operator_rejected",
-            "passes": np.ones((2, 3), dtype=complex).shape != hamiltonian.shape,
-            "reason": "Jump operators must act on the same Hilbert space as the Hamiltonian.",
+            "passes": malformed_operator_error is not None,
+            "reason": "Jump operators whose shape mismatches the Hamiltonian raise ValueError.",
         },
     ]
     max_trace_error = max(abs(row["ensemble_trace_real"] - 1.0) + row["ensemble_trace_imag_abs"] for row in rows)

@@ -75,5 +75,73 @@
   "missing_blocked_task_ids": [],
   "schema": "realizing_emptiness.roadmap_todo_audit.v1",
   "stale_future_rows": [],
-  "todo_row_count": 5
+  "todo_row_count": 7,
+  "todo_rows": [
+    {
+      "line": 24,
+      "matched_blocked_classes": [
+        "re-3"
+      ],
+      "matched_implemented_ids": [],
+      "scope": "Physical qFEP realization remains blocked until reviewed Hamiltonians, thermodynamic accounting, and independent quantum-information replication exist.",
+      "status": "blocked_external_evidence",
+      "todo_id": "re-3"
+    },
+    {
+      "line": 25,
+      "matched_blocked_classes": [
+        "re-4"
+      ],
+      "matched_implemented_ids": [],
+      "scope": "Human-subject validation remains blocked until ethics review, preregistered outcomes, sourced data, preprocessing provenance, null models, and safety review exist.",
+      "status": "blocked_external_evidence",
+      "todo_id": "re-4"
+    },
+    {
+      "line": 26,
+      "matched_blocked_classes": [
+        "re-13"
+      ],
+      "matched_implemented_ids": [],
+      "scope": "Clinical, awakening, compassion-efficacy, and neural-measurement claims remain blocked and must not be inferred from finite software simulations.",
+      "status": "blocked_external_evidence",
+      "todo_id": "re-13"
+    },
+    {
+      "line": 27,
+      "matched_blocked_classes": [
+        "re-14"
+      ],
+      "matched_implemented_ids": [],
+      "scope": "User-facing practice applications require human review, safety wording, and explicit non-efficacy language before release.",
+      "status": "blocked_external_evidence",
+      "todo_id": "re-14"
+    },
+    {
+      "line": 28,
+      "matched_blocked_classes": [
+        "re-15"
+      ],
+      "matched_implemented_ids": [],
+      "scope": "Public archive release and independent or blinded reproduction remain blocked until explicit publication approval, public deposition, and external reproduction of the artifact bundle exist.",
+      "status": "blocked_external_release",
+      "todo_id": "re-15"
+    },
+    {
+      "line": 56,
+      "matched_blocked_classes": [],
+      "matched_implemented_ids": [],
+      "scope": "**re-wf-1 \u2014 P2 \u2014 Make the documented Python support range and runtime pin agree.** Observable outcome: README, the completed TODO environment note, and the interpreter pin describe one supported range, with any upper bound recorded as a deliberate compatibility constraint rather than left contradictory. Evidence: README.md:7,24-25,81 and the re-doc-2 row state Python 3.11-3.14; `.python-version:1` selects 3.14; `pyproject.toml:11` declares `requires-python = \">=3.11,<3.15\"`, matching the documented upper bound. Acceptance probe (locked runtime, 2026-12-23): Python 3.14.10, `inferactively-pymdp` 1.0.5, `uv run pytest tests/ --collect-only -q` collected 320 tests. Dependencies/constraints: do not claim 3.15 support or change the pymdp pins without executing the locked runtime.",
+      "status": "done",
+      "todo_id": "re-wf-1"
+    },
+    {
+      "line": 58,
+      "matched_blocked_classes": [],
+      "matched_implemented_ids": [],
+      "scope": "**re-wf-2 \u2014 P2 \u2014 Make roadmap/TODO auditing recognize the new review section without weakening blocked-external gates.** Observable outcome: the two unchecked local review items are represented in the generated roadmap/TODO audit and dashboard, while the five existing blocked external IDs remain blocked and no historical-backlog violation is introduced. Evidence: `src/gates/roadmap.py` `_todo_records` now parses `- [ ]` / `- [x]` checklist entries in any section, the audit emits `todo_rows`, and the dashboard reports audited rows and open local review items; tests assert `re-wf-1`/`re-wf-2` are present while the future/blocked ID sets remain exactly `re-3`, `re-4`, `re-13`, `re-14`, and `re-15`. Dependencies/constraints: preserve every existing tasks.yaml ID/status/dependency/hold and do not reclassify blocked external work as locally complete.",
+      "status": "done",
+      "todo_id": "re-wf-2"
+    }
+  ]
 }

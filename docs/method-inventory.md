@@ -143,11 +143,12 @@
 | src/gates/method_inventory.py | 29 | function | `render` | No docstring. |
 | src/gates/roadmap.py | 92 | function | `_load_json` | No docstring. |
 | src/gates/roadmap.py | 96 | function | `_normalise` | No docstring. |
-| src/gates/roadmap.py | 100 | function | `_todo_records` | No docstring. |
-| src/gates/roadmap.py | 140 | function | `_historical_backlog_rows` | No docstring. |
-| src/gates/roadmap.py | 165 | function | `build_roadmap_todo_audit` | Build a fail-closed audit linking TODO rows to machine roadmap state. |
-| src/gates/roadmap.py | 236 | function | `build_validation_dependency_graph` | Build an explicit dependency graph for artifacts, validators, figures, and render gates. |
-| src/gates/roadmap.py | 559 | function | `write_roadmap_governance_artifacts` | Write roadmap/TODO and dependency-graph artifacts. |
+| src/gates/roadmap.py | 100 | function | `_checklist_record` | No docstring. |
+| src/gates/roadmap.py | 117 | function | `_todo_records` | No docstring. |
+| src/gates/roadmap.py | 168 | function | `_historical_backlog_rows` | No docstring. |
+| src/gates/roadmap.py | 193 | function | `build_roadmap_todo_audit` | Build a fail-closed audit linking TODO rows to machine roadmap state. |
+| src/gates/roadmap.py | 267 | function | `build_validation_dependency_graph` | Build an explicit dependency graph for artifacts, validators, figures, and render gates. |
+| src/gates/roadmap.py | 590 | function | `write_roadmap_governance_artifacts` | Write roadmap/TODO and dependency-graph artifacts. |
 | src/gates/validation.py | 375 | function | `_reject_json_constant` | No docstring. |
 | src/gates/validation.py | 379 | function | `_finite_json_float` | No docstring. |
 | src/gates/validation.py | 386 | function | `_criticality_stochastic_ensemble_matches` | No docstring. |
@@ -164,9 +165,9 @@
 | src/gates/validation.py | 645 | function | `_subsection_anchor_audit` | No docstring. |
 | src/gates/validation.py | 698 | function | `_permutation_metadata_matches` | No docstring. |
 | src/gates/validation.py | 731 | function | `validate_outputs` | Return named output checks. |
-| src/gates/validation.py | 2037 | function | `write_validation_report` | Write validation report to output/reports. |
-| src/gates/validation.py | 2053 | function | `_tracked_doc_paths` | Return the documentation files governed by the contract. |
-| src/gates/validation.py | 2060 | function | `check_documentation_contract` | Check project docs for stale identity, machine paths, orphans, and broken links. |
+| src/gates/validation.py | 2054 | function | `write_validation_report` | Write validation report to output/reports. |
+| src/gates/validation.py | 2070 | function | `_tracked_doc_paths` | Return the documentation files governed by the contract. |
+| src/gates/validation.py | 2077 | function | `check_documentation_contract` | Check project docs for stale identity, machine paths, orphans, and broken links. |
 | src/modeling/audit.py | 28 | function | `_digest` | No docstring. |
 | src/modeling/audit.py | 32 | function | `_file_hash` | No docstring. |
 | src/modeling/audit.py | 36 | function | `_upstream` | No docstring. |
@@ -343,53 +344,55 @@
 | src/simulation/quantum_surrogates.py | 891 | function | `build_quantum_measurement_contextuality` | Build a finite CHSH measurement-cover empirical model and controls. |
 | src/simulation/quantum_surrogates.py | 953 | function | `build_qfep_boundary_hamiltonian_dynamics` | Build finite boundary-Hamiltonian Lindblad dynamics for the roadmap qFEP engine. |
 | src/simulation/quantum_surrogates.py | 1040 | function | `_trace_distance` | No docstring. |
-| src/simulation/quantum_surrogates.py | 1045 | function | `build_quantum_trajectory_unraveling` | Build seeded Monte Carlo wave-function trajectories for the finite Lindblad audit. |
-| src/simulation/quantum_surrogates.py | 1180 | function | `build_many_body_boundary_screen_sweep` | Build a finite many-body boundary-screen sweep over subsystem cuts. |
-| src/simulation/quantum_surrogates.py | 1237 | function | `build_sheaf_contextuality_obstruction_audit` | Build a finite general measurement-cover obstruction audit beyond CHSH only. |
-| src/simulation/quantum_surrogates.py | 1283 | function | `build_sigma_contextuality_suppression_audit` | Operationalize the paper's claim that the separation prior suppresses contextuality (6.1). |
-| src/simulation/quantum_surrogates.py | 1339 | function | `build_qrf_transformation_covariance_audit` | Build a finite probability-preserving QRF transformation covariance audit. |
-| src/simulation/quantum_surrogates.py | 1404 | function | `build_empirical_adapter_provenance_audit` | Build a fail-closed empirical-adapter provenance audit with synthetic controls. |
-| src/simulation/quantum_surrogates.py | 1500 | function | `build_arbitrary_two_qubit_entanglement_audit` | Build a mixed-state two-qubit entanglement audit with PPT/negativity controls. |
-| src/simulation/quantum_surrogates.py | 1598 | function | `_ghz_vector` | No docstring. |
-| src/simulation/quantum_surrogates.py | 1605 | function | `_w_vector` | No docstring. |
-| src/simulation/quantum_surrogates.py | 1612 | function | `_product_ground_vector` | No docstring. |
-| src/simulation/quantum_surrogates.py | 1618 | function | `_qudit_max_entangled_vector` | No docstring. |
-| src/simulation/quantum_surrogates.py | 1625 | function | `_bell_pair_plus_ground_vector` | Three-qubit Bell pair on qubits 0,1 tensored with |0> on qubit 2 (an asymmetric fixture). |
-| src/simulation/quantum_surrogates.py | 1633 | function | `_partial_transpose_dims` | No docstring. |
-| src/simulation/quantum_surrogates.py | 1644 | function | `_bipartition_negativity` | No docstring. |
-| src/simulation/quantum_surrogates.py | 1650 | function | `_density_validity_general` | No docstring. |
-| src/simulation/quantum_surrogates.py | 1663 | function | `build_multipartite_witness_suite_audit` | Finite multipartite and higher-dimensional entanglement-witness suite (roadmap re-10). |
-| src/simulation/quantum_surrogates.py | 1710 | function | `family` | No docstring. |
-| src/simulation/quantum_surrogates.py | 1757 | function | `_state_to_mps` | No docstring. |
-| src/simulation/quantum_surrogates.py | 1776 | function | `_mps_to_state` | No docstring. |
-| src/simulation/quantum_surrogates.py | 1783 | function | `_truncated_mps_error` | No docstring. |
-| src/simulation/quantum_surrogates.py | 1801 | function | `build_tensor_network_benchmark_audit` | Finite exact matrix-product-state benchmark with scaling and truncation controls (roadmap re-11). |
-| src/simulation/quantum_surrogates.py | 1855 | function | `_partial_swap_unitary` | No docstring. |
-| src/simulation/quantum_surrogates.py | 1860 | function | `build_collision_model_thermalization_audit` | Finite collision-model relaxation surrogate with a zero-coupling control (roadmap re-12). |
-| src/simulation/quantum_surrogates.py | 1914 | function | `_no_signaling_table` | No docstring. |
-| src/simulation/quantum_surrogates.py | 1927 | function | `_max_marginal_drift` | No docstring. |
-| src/simulation/quantum_surrogates.py | 1940 | function | `build_no_signaling_scenario_library_audit` | Finite no-signaling / no-disturbance audit over a scenario library (roadmap re-9). |
-| src/simulation/quantum_surrogates.py | 1996 | function | `_n_cycle_behavior_rows` | Build a no-disturbing n-cycle behavior: unbiased marginals, edge correlation E_i = correlation. |
-| src/simulation/quantum_surrogates.py | 2017 | function | `build_n_cycle_contextuality_library_audit` | Finite n-cycle contextuality scenario library via noncontextual-polytope LP (roadmap re-9). |
-| src/simulation/quantum_surrogates.py | 2067 | function | `_generic_chsh_probability_rows` | No docstring. |
-| src/simulation/quantum_surrogates.py | 2089 | function | `build_general_measurement_cover_polytope_audit` | Build a reusable finite measurement-cover parser and polytope audit. |
-| src/simulation/quantum_surrogates.py | 2147 | function | `build_thermodynamic_channel_cost_audit` | Build finite CPTP channel checks with entropy-change and Landauer summaries. |
-| src/simulation/quantum_surrogates.py | 2225 | function | `build_sparse_boundary_screen_scaling_audit` | Build sparse exact many-body boundary-screen scaling diagnostics. |
-| src/simulation/quantum_surrogates.py | 2301 | function | `build_qrf_frame_covariance_toy_audit` | Build a finite density/probability frame-covariance audit for QRF toy transforms. |
-| src/simulation/quantum_surrogates.py | 2373 | function | `build_quantum_extension_roadmap` | Build the scoped roadmap from finite simulations to fuller evidence classes. |
-| src/simulation/quantum_surrogates.py | 2533 | function | `build_quantum_roadmap_readiness_matrix` | Build a fail-closed readiness matrix for roadmap claims. |
-| src/simulation/quantum_surrogates.py | 2666 | function | `future_readiness_row` | No docstring. |
-| src/simulation/quantum_surrogates.py | 2742 | function | `write_quantum_artifacts` | Write quantum-boundary simulation and roadmap artifacts. |
-| src/simulation/quantum_surrogates.py | 2857 | function | `_bloch_density` | Single-qubit density from a Bloch vector; norm < 1 guarantees full rank (finite relative entropy). |
-| src/simulation/quantum_surrogates.py | 2863 | function | `_hermitian_log2` | Base-2 matrix logarithm via Hermitian eigendecomposition (0 * log 0 = 0 convention). |
-| src/simulation/quantum_surrogates.py | 2870 | function | `_relative_entropy_bits` | Quantum relative entropy S(rho||sigma) in bits; sigma must be full rank for a finite value. |
-| src/simulation/quantum_surrogates.py | 2876 | function | `_qubit_channel_kraus` | Kraus operators for canonical qubit channels parameterized by strength in [0, 1]. |
-| src/simulation/quantum_surrogates.py | 2898 | function | `_apply_kraus` | No docstring. |
-| src/simulation/quantum_surrogates.py | 2902 | function | `_kraus_trace_preserving_error` | No docstring. |
-| src/simulation/quantum_surrogates.py | 2907 | function | `_kraus_choi_min_eigenvalue` | Minimum eigenvalue of the (unnormalized) Choi matrix; >= 0 iff the map is completely positive. |
-| src/simulation/quantum_surrogates.py | 2920 | function | `_transpose_map_choi_min_eigenvalue` | Choi matrix of the transpose map is the SWAP operator; its minimum eigenvalue is -1 (not CP). |
-| src/simulation/quantum_surrogates.py | 2928 | function | `_post_selected_density` | No docstring. |
-| src/simulation/quantum_surrogates.py | 2934 | function | `build_data_processing_monotonicity_audit` | Finite qubit data-processing (monotonicity) surrogate for opacification as forgetting (roadmap re-15). |
+| src/simulation/quantum_surrogates.py | 1045 | function | `validate_quantum_trajectory_inputs` | Reject malformed Lindblad unraveling inputs before trajectory sampling. |
+| src/simulation/quantum_surrogates.py | 1068 | function | `_quantum_trajectory_rejection_error` | No docstring. |
+| src/simulation/quantum_surrogates.py | 1080 | function | `build_quantum_trajectory_unraveling` | Build seeded Monte Carlo wave-function trajectories for the finite Lindblad audit. |
+| src/simulation/quantum_surrogates.py | 1221 | function | `build_many_body_boundary_screen_sweep` | Build a finite many-body boundary-screen sweep over subsystem cuts. |
+| src/simulation/quantum_surrogates.py | 1278 | function | `build_sheaf_contextuality_obstruction_audit` | Build a finite general measurement-cover obstruction audit beyond CHSH only. |
+| src/simulation/quantum_surrogates.py | 1324 | function | `build_sigma_contextuality_suppression_audit` | Operationalize the paper's claim that the separation prior suppresses contextuality (6.1). |
+| src/simulation/quantum_surrogates.py | 1380 | function | `build_qrf_transformation_covariance_audit` | Build a finite probability-preserving QRF transformation covariance audit. |
+| src/simulation/quantum_surrogates.py | 1445 | function | `build_empirical_adapter_provenance_audit` | Build a fail-closed empirical-adapter provenance audit with synthetic controls. |
+| src/simulation/quantum_surrogates.py | 1541 | function | `build_arbitrary_two_qubit_entanglement_audit` | Build a mixed-state two-qubit entanglement audit with PPT/negativity controls. |
+| src/simulation/quantum_surrogates.py | 1639 | function | `_ghz_vector` | No docstring. |
+| src/simulation/quantum_surrogates.py | 1646 | function | `_w_vector` | No docstring. |
+| src/simulation/quantum_surrogates.py | 1653 | function | `_product_ground_vector` | No docstring. |
+| src/simulation/quantum_surrogates.py | 1659 | function | `_qudit_max_entangled_vector` | No docstring. |
+| src/simulation/quantum_surrogates.py | 1666 | function | `_bell_pair_plus_ground_vector` | Three-qubit Bell pair on qubits 0,1 tensored with |0> on qubit 2 (an asymmetric fixture). |
+| src/simulation/quantum_surrogates.py | 1674 | function | `_partial_transpose_dims` | No docstring. |
+| src/simulation/quantum_surrogates.py | 1685 | function | `_bipartition_negativity` | No docstring. |
+| src/simulation/quantum_surrogates.py | 1691 | function | `_density_validity_general` | No docstring. |
+| src/simulation/quantum_surrogates.py | 1704 | function | `build_multipartite_witness_suite_audit` | Finite multipartite and higher-dimensional entanglement-witness suite (roadmap re-10). |
+| src/simulation/quantum_surrogates.py | 1751 | function | `family` | No docstring. |
+| src/simulation/quantum_surrogates.py | 1798 | function | `_state_to_mps` | No docstring. |
+| src/simulation/quantum_surrogates.py | 1817 | function | `_mps_to_state` | No docstring. |
+| src/simulation/quantum_surrogates.py | 1824 | function | `_truncated_mps_error` | No docstring. |
+| src/simulation/quantum_surrogates.py | 1842 | function | `build_tensor_network_benchmark_audit` | Finite exact matrix-product-state benchmark with scaling and truncation controls (roadmap re-11). |
+| src/simulation/quantum_surrogates.py | 1896 | function | `_partial_swap_unitary` | No docstring. |
+| src/simulation/quantum_surrogates.py | 1901 | function | `build_collision_model_thermalization_audit` | Finite collision-model relaxation surrogate with a zero-coupling control (roadmap re-12). |
+| src/simulation/quantum_surrogates.py | 1955 | function | `_no_signaling_table` | No docstring. |
+| src/simulation/quantum_surrogates.py | 1968 | function | `_max_marginal_drift` | No docstring. |
+| src/simulation/quantum_surrogates.py | 1981 | function | `build_no_signaling_scenario_library_audit` | Finite no-signaling / no-disturbance audit over a scenario library (roadmap re-9). |
+| src/simulation/quantum_surrogates.py | 2037 | function | `_n_cycle_behavior_rows` | Build a no-disturbing n-cycle behavior: unbiased marginals, edge correlation E_i = correlation. |
+| src/simulation/quantum_surrogates.py | 2058 | function | `build_n_cycle_contextuality_library_audit` | Finite n-cycle contextuality scenario library via noncontextual-polytope LP (roadmap re-9). |
+| src/simulation/quantum_surrogates.py | 2108 | function | `_generic_chsh_probability_rows` | No docstring. |
+| src/simulation/quantum_surrogates.py | 2130 | function | `build_general_measurement_cover_polytope_audit` | Build a reusable finite measurement-cover parser and polytope audit. |
+| src/simulation/quantum_surrogates.py | 2188 | function | `build_thermodynamic_channel_cost_audit` | Build finite CPTP channel checks with entropy-change and Landauer summaries. |
+| src/simulation/quantum_surrogates.py | 2266 | function | `build_sparse_boundary_screen_scaling_audit` | Build sparse exact many-body boundary-screen scaling diagnostics. |
+| src/simulation/quantum_surrogates.py | 2342 | function | `build_qrf_frame_covariance_toy_audit` | Build a finite density/probability frame-covariance audit for QRF toy transforms. |
+| src/simulation/quantum_surrogates.py | 2414 | function | `build_quantum_extension_roadmap` | Build the scoped roadmap from finite simulations to fuller evidence classes. |
+| src/simulation/quantum_surrogates.py | 2574 | function | `build_quantum_roadmap_readiness_matrix` | Build a fail-closed readiness matrix for roadmap claims. |
+| src/simulation/quantum_surrogates.py | 2707 | function | `future_readiness_row` | No docstring. |
+| src/simulation/quantum_surrogates.py | 2783 | function | `write_quantum_artifacts` | Write quantum-boundary simulation and roadmap artifacts. |
+| src/simulation/quantum_surrogates.py | 2898 | function | `_bloch_density` | Single-qubit density from a Bloch vector; norm < 1 guarantees full rank (finite relative entropy). |
+| src/simulation/quantum_surrogates.py | 2904 | function | `_hermitian_log2` | Base-2 matrix logarithm via Hermitian eigendecomposition (0 * log 0 = 0 convention). |
+| src/simulation/quantum_surrogates.py | 2911 | function | `_relative_entropy_bits` | Quantum relative entropy S(rho||sigma) in bits; sigma must be full rank for a finite value. |
+| src/simulation/quantum_surrogates.py | 2917 | function | `_qubit_channel_kraus` | Kraus operators for canonical qubit channels parameterized by strength in [0, 1]. |
+| src/simulation/quantum_surrogates.py | 2939 | function | `_apply_kraus` | No docstring. |
+| src/simulation/quantum_surrogates.py | 2943 | function | `_kraus_trace_preserving_error` | No docstring. |
+| src/simulation/quantum_surrogates.py | 2948 | function | `_kraus_choi_min_eigenvalue` | Minimum eigenvalue of the (unnormalized) Choi matrix; >= 0 iff the map is completely positive. |
+| src/simulation/quantum_surrogates.py | 2961 | function | `_transpose_map_choi_min_eigenvalue` | Choi matrix of the transpose map is the SWAP operator; its minimum eigenvalue is -1 (not CP). |
+| src/simulation/quantum_surrogates.py | 2969 | function | `_post_selected_density` | No docstring. |
+| src/simulation/quantum_surrogates.py | 2975 | function | `build_data_processing_monotonicity_audit` | Finite qubit data-processing (monotonicity) surrogate for opacification as forgetting (roadmap re-15). |
 | src/simulation/resampling.py | 7 | function | `_sample` | No docstring. |
 | src/simulation/resampling.py | 14 | function | `_draw_count` | No docstring. |
 | src/simulation/resampling.py | 19 | function | `binomial_summary` | Report a finite count, rate, Monte Carlo SE and exact binomial interval. |
@@ -425,11 +428,11 @@
 | src/visualizations/dashboard.py | 26 | function | `_load_yaml` | No docstring. |
 | src/visualizations/dashboard.py | 31 | function | `_escape` | No docstring. |
 | src/visualizations/dashboard.py | 35 | function | `build_artifact_dashboard_payload` | No docstring. |
-| src/visualizations/dashboard.py | 293 | function | `_table` | No docstring. |
-| src/visualizations/dashboard.py | 302 | function | `_figure_link` | No docstring. |
-| src/visualizations/dashboard.py | 309 | function | `_argument_arc_table` | No docstring. |
-| src/visualizations/dashboard.py | 325 | function | `render_artifact_dashboard_html` | No docstring. |
-| src/visualizations/dashboard.py | 555 | function | `write_artifact_dashboard` | No docstring. |
+| src/visualizations/dashboard.py | 299 | function | `_table` | No docstring. |
+| src/visualizations/dashboard.py | 308 | function | `_figure_link` | No docstring. |
+| src/visualizations/dashboard.py | 315 | function | `_argument_arc_table` | No docstring. |
+| src/visualizations/dashboard.py | 331 | function | `render_artifact_dashboard_html` | No docstring. |
+| src/visualizations/dashboard.py | 563 | function | `write_artifact_dashboard` | No docstring. |
 | src/visualizations/figures.py | 39 | function | `_load_json` | No docstring. |
 | src/visualizations/figures.py | 43 | function | `_load_style` | No docstring. |
 | src/visualizations/figures.py | 48 | function | `_enforce_readable_text` | No docstring. |
