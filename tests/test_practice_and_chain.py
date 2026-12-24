@@ -672,6 +672,13 @@ def test_roadmap_todo_and_dependency_graph_contracts(pytestconfig) -> None:
     assert todo_audit["stale_future_rows"] == []
     assert todo_audit["historical_backlog_rows"] == []
     assert todo_audit["blocked_external_class_violations"] == []
+    review_rows = {
+        row["todo_id"]: row
+        for row in todo_audit["todo_rows"]
+        if str(row["todo_id"]).startswith("re-wf")
+    }
+    assert {"re-wf-1", "re-wf-2"} <= set(review_rows)
+    assert all(row["status"] in {"todo", "done"} for row in review_rows.values())
     assert todo_audit["controls"]["todo_backlog_has_no_historical_completion_rows"] is True
     assert todo_audit["controls"]["all_blocked_external_task_ids_present_and_blocked"] is True
     assert set(todo_audit["blocked_task_ids"]) >= {"re-3", "re-4", "re-13", "re-14", "re-15"}
@@ -831,6 +838,14 @@ def test_validate_outputs_flips_specific_check_on_targeted_corruption(pytestconf
     baseline = validate_outputs(work)
     assert all(baseline.values()), [name for name, ok in baseline.items() if not ok]
 
+    validation_report_path = work / "output" / "reports" / "validation_report.json"
+    stale_report = json.loads(validation_report_path.read_text(encoding="utf-8"))
+    stale_report["checks"]["source_hash"] = False
+    validation_report_path.write_text(json.dumps(stale_report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    after_stale_report = validate_outputs(work)
+    assert after_stale_report["validation_report_matches_current_checks"] is False
+    shutil.copy2(root / "output" / "reports" / "validation_report.json", validation_report_path)
+
     # (a) Delete one expected figure (existence-only checked) -> exactly its existence check flips.
     target = "output/figures/criticality_signatures.png"
     (work / target).unlink()
@@ -850,6 +865,7 @@ def test_validate_outputs_flips_specific_check_on_targeted_corruption(pytestconf
         "external_review_response_audit_ok",
         "external_review_response_gates_resolve",
         "figure_integrity_audit_ok",
+        "validation_report_matches_current_checks",
     }
     shutil.copy2(root / target, work / target)  # restore
 

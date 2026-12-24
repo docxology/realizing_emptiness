@@ -136,6 +136,12 @@ def build_artifact_dashboard_payload(project_root: Path, source_map: dict[str, A
         },
         "todo_audit": {
             "all_controls_pass": todo_audit.get("all_controls_pass") is True,
+            "todo_row_count": todo_audit.get("todo_row_count", 0),
+            "open_local_todo_ids": [
+                row.get("todo_id", "")
+                for row in todo_audit.get("todo_rows", [])
+                if row.get("status") == "todo" and str(row.get("todo_id", "")).startswith("re-wf")
+            ],
             "stale_future_rows": todo_audit.get("stale_future_rows", []),
             "historical_backlog_rows": todo_audit.get("historical_backlog_rows", []),
             "blocked_external_class_violations": todo_audit.get("blocked_external_class_violations", []),
@@ -422,6 +428,8 @@ def render_artifact_dashboard_html(payload: dict[str, Any]) -> str:
       ["readiness controls pass", payload["readiness"]["all_controls_pass"]],
       ["future rows blocked", payload["readiness"]["future_blocked"]],
       ["TODO audit controls pass", payload["todo_audit"]["all_controls_pass"]],
+      ["TODO rows audited", payload["todo_audit"]["todo_row_count"]],
+      ["open local review items", ", ".join(payload["todo_audit"]["open_local_todo_ids"]) or "none"],
       ["stale TODO rows", len(payload["todo_audit"]["stale_future_rows"])],
       ["historical backlog rows", len(payload["todo_audit"]["historical_backlog_rows"])],
       ["blocked-class violations", len(payload["todo_audit"]["blocked_external_class_violations"])],

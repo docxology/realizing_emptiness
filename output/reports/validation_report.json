@@ -431,12 +431,13 @@
     "tensor_network_benchmark_audit_ok": true,
     "thermodynamic_channel_cost_audit_ok": true,
     "validation_dependency_graph_ok": true,
+    "validation_report_matches_current_checks": true,
     "variables_validation_counts": true,
     "visual_accessibility_audit_ok": true,
     "visual_caption_audit_ok": true,
     "visual_style_audit_ok": true
   },
-  "passed": 434,
+  "passed": 435,
   "schema": "realizing_emptiness.validation_report.v1",
-  "total": 434
+  "total": 435
 }

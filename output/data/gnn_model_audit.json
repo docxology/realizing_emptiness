@@ -192,7 +192,7 @@
     {
       "backend": "numpy_scipy",
       "consumer": "simulation.quantum_surrogates:build_arbitrary_two_qubit_entanglement_audit",
-      "consumer_sha256": "06d33b063bde4b2c946cb9b393af7948d04d0733caa835862dd99265f291dba5",
+      "consumer_sha256": "5734a29e5f778cf4a4a1364caae15a8925c2c63cb72d7a9392b2da7532dd33ea",
       "consumer_source": "src/simulation/quantum_surrogates.py",
       "family": "quantum_arbitrary_two_qubit_entanglement_audit",
       "model_id": "quantum_arbitrary_two_qubit_entanglement_audit",
@@ -204,7 +204,7 @@
     {
       "backend": "numpy_scipy",
       "consumer": "simulation.quantum_surrogates:build_quantum_boundary_entropy",
-      "consumer_sha256": "06d33b063bde4b2c946cb9b393af7948d04d0733caa835862dd99265f291dba5",
+      "consumer_sha256": "5734a29e5f778cf4a4a1364caae15a8925c2c63cb72d7a9392b2da7532dd33ea",
       "consumer_source": "src/simulation/quantum_surrogates.py",
       "family": "quantum_boundary_entropy",
       "model_id": "quantum_boundary_entropy",
@@ -216,7 +216,7 @@
     {
       "backend": "numpy_scipy",
       "consumer": "simulation.quantum_surrogates:build_collision_model_thermalization_audit",
-      "consumer_sha256": "06d33b063bde4b2c946cb9b393af7948d04d0733caa835862dd99265f291dba5",
+      "consumer_sha256": "5734a29e5f778cf4a4a1364caae15a8925c2c63cb72d7a9392b2da7532dd33ea",
       "consumer_source": "src/simulation/quantum_surrogates.py",
       "family": "quantum_collision_model_thermalization_audit",
       "model_id": "quantum_collision_model_thermalization_audit",
@@ -240,7 +240,7 @@
     {
       "backend": "numpy_scipy",
       "consumer": "simulation.quantum_surrogates:build_data_processing_monotonicity_audit",
-      "consumer_sha256": "06d33b063bde4b2c946cb9b393af7948d04d0733caa835862dd99265f291dba5",
+      "consumer_sha256": "5734a29e5f778cf4a4a1364caae15a8925c2c63cb72d7a9392b2da7532dd33ea",
       "consumer_source": "src/simulation/quantum_surrogates.py",
       "family": "quantum_data_processing_monotonicity_audit",
       "model_id": "quantum_data_processing_monotonicity_audit",
@@ -252,7 +252,7 @@
     {
       "backend": "numpy_scipy",
       "consumer": "simulation.quantum_surrogates:build_general_measurement_cover_polytope_audit",
-      "consumer_sha256": "06d33b063bde4b2c946cb9b393af7948d04d0733caa835862dd99265f291dba5",
+      "consumer_sha256": "5734a29e5f778cf4a4a1364caae15a8925c2c63cb72d7a9392b2da7532dd33ea",
       "consumer_source": "src/simulation/quantum_surrogates.py",
       "family": "quantum_general_measurement_cover_polytope",
       "model_id": "quantum_general_measurement_cover_polytope",
@@ -264,7 +264,7 @@
     {
       "backend": "numpy_scipy",
       "consumer": "simulation.quantum_surrogates:build_internal_cut_unmeasurability_audit",
-      "consumer_sha256": "06d33b063bde4b2c946cb9b393af7948d04d0733caa835862dd99265f291dba5",
+      "consumer_sha256": "5734a29e5f778cf4a4a1364caae15a8925c2c63cb72d7a9392b2da7532dd33ea",
       "consumer_source": "src/simulation/quantum_surrogates.py",
       "family": "quantum_internal_cut_unmeasurability_audit",
       "model_id": "quantum_internal_cut_unmeasurability_audit",
@@ -276,7 +276,7 @@
     {
       "backend": "numpy_scipy",
       "consumer": "simulation.quantum_surrogates:build_many_body_boundary_screen_sweep",
-      "consumer_sha256": "06d33b063bde4b2c946cb9b393af7948d04d0733caa835862dd99265f291dba5",
+      "consumer_sha256": "5734a29e5f778cf4a4a1364caae15a8925c2c63cb72d7a9392b2da7532dd33ea",
       "consumer_source": "src/simulation/quantum_surrogates.py",
       "family": "quantum_many_body_boundary_screen_sweep",
       "model_id": "quantum_many_body_boundary_screen_sweep",
@@ -288,7 +288,7 @@
     {
       "backend": "numpy_scipy",
       "consumer": "simulation.quantum_surrogates:build_quantum_measurement_contextuality",
-      "consumer_sha256": "06d33b063bde4b2c946cb9b393af7948d04d0733caa835862dd99265f291dba5",
+      "consumer_sha256": "5734a29e5f778cf4a4a1364caae15a8925c2c63cb72d7a9392b2da7532dd33ea",
       "consumer_source": "src/simulation/quantum_surrogates.py",
       "family": "quantum_measurement_contextuality",
       "model_id": "quantum_measurement_contextuality",
@@ -300,7 +300,7 @@
     {
       "backend": "numpy_scipy",
       "consumer": "simulation.quantum_surrogates:build_multipartite_witness_suite_audit",
-      "consumer_sha256": "06d33b063bde4b2c946cb9b393af7948d04d0733caa835862dd99265f291dba5",
+      "consumer_sha256": "5734a29e5f778cf4a4a1364caae15a8925c2c63cb72d7a9392b2da7532dd33ea",
       "consumer_source": "src/simulation/quantum_surrogates.py",
       "family": "quantum_multipartite_witness_suite_audit",
       "model_id": "quantum_multipartite_witness_suite_audit",
@@ -312,7 +312,7 @@
     {
       "backend": "numpy_scipy",
       "consumer": "simulation.quantum_surrogates:build_n_cycle_contextuality_library_audit",
-      "consumer_sha256": "06d33b063bde4b2c946cb9b393af7948d04d0733caa835862dd99265f291dba5",
+      "consumer_sha256": "5734a29e5f778cf4a4a1364caae15a8925c2c63cb72d7a9392b2da7532dd33ea",
       "consumer_source": "src/simulation/quantum_surrogates.py",
       "family": "quantum_n_cycle_contextuality_library_audit",
       "model_id": "quantum_n_cycle_contextuality_library_audit",
@@ -324,7 +324,7 @@
     {
       "backend": "numpy_scipy",
       "consumer": "simulation.quantum_surrogates:build_no_signaling_scenario_library_audit",
-      "consumer_sha256": "06d33b063bde4b2c946cb9b393af7948d04d0733caa835862dd99265f291dba5",
+      "consumer_sha256": "5734a29e5f778cf4a4a1364caae15a8925c2c63cb72d7a9392b2da7532dd33ea",
       "consumer_source": "src/simulation/quantum_surrogates.py",
       "family": "quantum_no_signaling_scenario_library_audit",
       "model_id": "quantum_no_signaling_scenario_library_audit",
@@ -336,7 +336,7 @@
     {
       "backend": "numpy_scipy",
       "consumer": "simulation.quantum_surrogates:build_quantum_open_system_dynamics",
-      "consumer_sha256": "06d33b063bde4b2c946cb9b393af7948d04d0733caa835862dd99265f291dba5",
+      "consumer_sha256": "5734a29e5f778cf4a4a1364caae15a8925c2c63cb72d7a9392b2da7532dd33ea",
       "consumer_source": "src/simulation/quantum_surrogates.py",
       "family": "quantum_open_system_dynamics",
       "model_id": "quantum_open_system_dynamics",
@@ -348,7 +348,7 @@
     {
       "backend": "numpy_scipy",
       "consumer": "simulation.quantum_surrogates:build_qfep_boundary_hamiltonian_dynamics",
-      "consumer_sha256": "06d33b063bde4b2c946cb9b393af7948d04d0733caa835862dd99265f291dba5",
+      "consumer_sha256": "5734a29e5f778cf4a4a1364caae15a8925c2c63cb72d7a9392b2da7532dd33ea",
       "consumer_source": "src/simulation/quantum_surrogates.py",
       "family": "quantum_qfep_boundary_hamiltonian_dynamics",
       "model_id": "quantum_qfep_boundary_hamiltonian_dynamics",
@@ -360,7 +360,7 @@
     {
       "backend": "numpy_scipy",
       "consumer": "simulation.quantum_surrogates:build_qrf_frame_covariance_toy_audit",
-      "consumer_sha256": "06d33b063bde4b2c946cb9b393af7948d04d0733caa835862dd99265f291dba5",
+      "consumer_sha256": "5734a29e5f778cf4a4a1364caae15a8925c2c63cb72d7a9392b2da7532dd33ea",
       "consumer_source": "src/simulation/quantum_surrogates.py",
       "family": "quantum_qrf_frame_covariance_toy_audit",
       "model_id": "quantum_qrf_frame_covariance_toy_audit",
@@ -372,7 +372,7 @@
     {
       "backend": "numpy_scipy",
       "consumer": "simulation.quantum_surrogates:build_qrf_transformation_covariance_audit",
-      "consumer_sha256": "06d33b063bde4b2c946cb9b393af7948d04d0733caa835862dd99265f291dba5",
+      "consumer_sha256": "5734a29e5f778cf4a4a1364caae15a8925c2c63cb72d7a9392b2da7532dd33ea",
       "consumer_source": "src/simulation/quantum_surrogates.py",
       "family": "quantum_qrf_transformation_covariance_audit",
       "model_id": "quantum_qrf_transformation_covariance_audit",
@@ -384,7 +384,7 @@
     {
       "backend": "numpy_scipy",
       "consumer": "simulation.quantum_surrogates:build_sheaf_contextuality_obstruction_audit",
-      "consumer_sha256": "06d33b063bde4b2c946cb9b393af7948d04d0733caa835862dd99265f291dba5",
+      "consumer_sha256": "5734a29e5f778cf4a4a1364caae15a8925c2c63cb72d7a9392b2da7532dd33ea",
       "consumer_source": "src/simulation/quantum_surrogates.py",
       "family": "quantum_sheaf_contextuality_obstruction_audit",
       "model_id": "quantum_sheaf_contextuality_obstruction_audit",
@@ -396,7 +396,7 @@
     {
       "backend": "numpy_scipy",
       "consumer": "simulation.quantum_surrogates:build_sigma_contextuality_suppression_audit",
-      "consumer_sha256": "06d33b063bde4b2c946cb9b393af7948d04d0733caa835862dd99265f291dba5",
+      "consumer_sha256": "5734a29e5f778cf4a4a1364caae15a8925c2c63cb72d7a9392b2da7532dd33ea",
       "consumer_source": "src/simulation/quantum_surrogates.py",
       "family": "quantum_sigma_contextuality_suppression_audit",
       "model_id": "quantum_sigma_contextuality_suppression_audit",
@@ -408,7 +408,7 @@
     {
       "backend": "numpy_scipy",
       "consumer": "simulation.quantum_surrogates:build_sparse_boundary_screen_scaling_audit",
-      "consumer_sha256": "06d33b063bde4b2c946cb9b393af7948d04d0733caa835862dd99265f291dba5",
+      "consumer_sha256": "5734a29e5f778cf4a4a1364caae15a8925c2c63cb72d7a9392b2da7532dd33ea",
       "consumer_source": "src/simulation/quantum_surrogates.py",
       "family": "quantum_sparse_boundary_screen_scaling_audit",
       "model_id": "quantum_sparse_boundary_screen_scaling_audit",
@@ -420,7 +420,7 @@
     {
       "backend": "numpy_scipy",
       "consumer": "simulation.quantum_surrogates:build_tensor_network_benchmark_audit",
-      "consumer_sha256": "06d33b063bde4b2c946cb9b393af7948d04d0733caa835862dd99265f291dba5",
+      "consumer_sha256": "5734a29e5f778cf4a4a1364caae15a8925c2c63cb72d7a9392b2da7532dd33ea",
       "consumer_source": "src/simulation/quantum_surrogates.py",
       "family": "quantum_tensor_network_benchmark_audit",
       "model_id": "quantum_tensor_network_benchmark_audit",
@@ -432,7 +432,7 @@
     {
       "backend": "numpy_scipy",
       "consumer": "simulation.quantum_surrogates:build_thermodynamic_channel_cost_audit",
-      "consumer_sha256": "06d33b063bde4b2c946cb9b393af7948d04d0733caa835862dd99265f291dba5",
+      "consumer_sha256": "5734a29e5f778cf4a4a1364caae15a8925c2c63cb72d7a9392b2da7532dd33ea",
       "consumer_source": "src/simulation/quantum_surrogates.py",
       "family": "quantum_thermodynamic_channel_cost_audit",
       "model_id": "quantum_thermodynamic_channel_cost_audit",
@@ -444,7 +444,7 @@
     {
       "backend": "numpy_scipy",
       "consumer": "simulation.quantum_surrogates:build_quantum_trajectory_unraveling",
-      "consumer_sha256": "06d33b063bde4b2c946cb9b393af7948d04d0733caa835862dd99265f291dba5",
+      "consumer_sha256": "5734a29e5f778cf4a4a1364caae15a8925c2c63cb72d7a9392b2da7532dd33ea",
       "consumer_source": "src/simulation/quantum_surrogates.py",
       "family": "quantum_trajectory_unraveling",
       "model_id": "quantum_trajectory_unraveling",
@@ -934,7 +934,7 @@
         [
           0.2983188331127167,
           0.6896860599517822,
-          0.011995140463113785
+          0.01199513953179121
         ],
         [
           0.9185762405395508,

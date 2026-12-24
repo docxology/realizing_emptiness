@@ -2031,6 +2031,23 @@ def validate_outputs(project_root: Path) -> dict[str, bool]:
         checks.get("external_review_response_audit_ok") is True
         and checks["external_review_response_gates_resolve"] is True
     )
+    current_checks = dict(checks)
+    validation_report_path = project_root / "output/reports/validation_report.json"
+    saved_report = _load_json(project_root, "output/reports/validation_report.json")
+    saved_checks = saved_report.get("checks", {})
+    saved_checks_without_self = {
+        name: value for name, value in saved_checks.items() if name != "validation_report_matches_current_checks"
+    }
+    saved_report_current = (
+        saved_report.get("schema") == "realizing_emptiness.validation_report.v1"
+        and saved_checks_without_self == current_checks
+        and saved_report.get("total") in {len(current_checks), len(current_checks) + 1}
+        and saved_report.get("passed") == sum(1 for value in saved_checks.values() if value)
+        and saved_report.get("all_passed") == all(saved_checks.values())
+    )
+    checks["validation_report_matches_current_checks"] = (
+        not validation_report_path.exists() or saved_report_current
+    )
     return checks
 
 
