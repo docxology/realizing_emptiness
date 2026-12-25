@@ -35,15 +35,18 @@ def verify_primary_source_hash(project_root: Path) -> dict[str, Any]:
     """Verify the attached PDF hash when the local source file is present."""
     manifest = load_source_manifest(project_root)
     source = manifest["primary_source"]
-    pdf_path = Path(source["local_pdf"])
-    if not pdf_path.is_absolute():
-        pdf_path = project_root / pdf_path
+    declared_path = Path(source["local_pdf"])
+    pdf_path = declared_path if declared_path.is_absolute() else project_root / declared_path
     expected = source["sha256"]
     exists = pdf_path.exists()
     actual = sha256_file(pdf_path) if exists else None
+    try:
+        recorded_path = pdf_path.resolve().relative_to(project_root.resolve()).as_posix()
+    except ValueError:
+        recorded_path = declared_path.as_posix()
     return {
         "schema": "realizing_emptiness.source_hash_check.v1",
-        "path": str(pdf_path),
+        "path": recorded_path,
         "exists": exists,
         "expected_sha256": expected,
         "actual_sha256": actual,

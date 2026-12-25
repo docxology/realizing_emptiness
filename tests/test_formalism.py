@@ -53,6 +53,8 @@ def test_source_manifest_hash(pytestconfig) -> None:
     assert manifest["primary_source"]["title"].startswith("There is no self-evidence")
     check = verify_primary_source_hash(root)
     assert check["expected_sha256"] == "94e2335c3a4a37b8d49039b11b45ccda25bad65d4b80aa15428b84abfba699ac"
+    assert check["path"] == manifest["primary_source"]["local_pdf"]
+    assert not Path(check["path"]).is_absolute()
     assert check["ok"] is True
 
 

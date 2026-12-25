@@ -32,7 +32,7 @@
       "exists": true,
       "kind": "manifest_artifact",
       "path": "output/dashboard/index.html",
-      "sha256": "0cead86969412ced56e52db38c545eebf46556f4f95dcacedb05931e3f571211"
+      "sha256": "c940adc0d1ddf813ff4a69da5843bbd1c2fbe6126b3d094cbf20f65871c8e5fe"
     },
     {
       "artifact_id": "arbitrary_two_qubit_entanglement_audit",
@@ -56,7 +56,7 @@
       "exists": true,
       "kind": "manifest_artifact",
       "path": "output/data/artifact_dashboard_payload.json",
-      "sha256": "fd484df629e549d147d80c537f025065ce5e84cc4376de5c2e4d7ede6975923a"
+      "sha256": "007ab20a0f5c6c43b9b717e1e600f327db741e7b12db406b32670ecd4582dedd"
     },
     {
       "artifact_id": "blackwell_bayes_risk_audit",
@@ -252,11 +252,11 @@
     },
     {
       "artifact_id": "formalism_registry",
-      "bytes": 11182,
+      "bytes": 11118,
       "exists": true,
       "kind": "manifest_artifact",
       "path": "output/data/formalism_registry.json",
-      "sha256": "5d02529ce9062894b3cd4bb2924865a39ee70fffe20c8cf5cc56a6f761f893ab"
+      "sha256": "462bc3d705d68c9a9c6448f9bc1094460299edc5ff0b47c9868319872cc6a739"
     },
     {
       "artifact_id": "general_measurement_cover_polytope_audit",
@@ -328,7 +328,7 @@
       "exists": true,
       "kind": "manifest_artifact",
       "path": "output/data/manuscript_variables.json",
-      "sha256": "314c6eb900bed7bc70e4b2c0d2c0423f505a724bd6eb7c2eb2717eb3d59ad642"
+      "sha256": "d94cea44d52f5e872cc583e4ae9ff3c43e2ee2a38382b89186c5db9d6bf70b8f"
     },
     {
       "artifact_id": "many_body_boundary_screen_sweep",
@@ -2037,11 +2037,11 @@
       "sha256": "5e037b291eea2f1cbf5223e66346bc94254f69a9b8effe5e9b12260d1176de29"
     },
     {
-      "bytes": 66638,
+      "bytes": 66951,
       "exists": true,
       "kind": "release_support",
       "path": "docs/method-inventory.md",
-      "sha256": "2d78334e9d758b0e6d6454c6cc8dfb50c728c1c7443bb42d3c31354aeb9a2b29"
+      "sha256": "f16ae846570969f7a1d1dbccb5cbf41286ccf94fb33976b79b59089ec8dccd01"
     },
     {
       "bytes": 13063,
@@ -2800,11 +2800,11 @@
       "sha256": "9d69d5f445688e4eda912a56182a152ab0ee95052db383e36f5aa16d1c4fcd0b"
     },
     {
-      "bytes": 4747,
+      "bytes": 4984,
       "exists": true,
       "kind": "release_support",
       "path": "scripts/AGENTS.md",
-      "sha256": "464b76cd6c39bc1aec0500abadf4d9f98458c471f6f6f49a9045a3b2fc1fa699"
+      "sha256": "668db10d46ce9e8f59e1a587cef141270cdf50356eaae215acfa094e63b970aa"
     },
     {
       "bytes": 1378,
@@ -2944,7 +2944,7 @@
       "exists": true,
       "kind": "release_support",
       "path": "scripts/validate_outputs.py",
-      "sha256": "6c20b7b00f27ffb07f3be6f4bca50d9fe61d4c273cb1738ee57753ca8b9a1087"
+      "sha256": "75583e185b7510493e828293572ba08c03f69da10b0e315d119835e9cdf9474b"
     },
     {
       "bytes": 1253,
@@ -3108,11 +3108,11 @@
       "sha256": "87b758f454ed731fde93297719a3ecbbccd62e795f3c7a8e054e153ef81bac2a"
     },
     {
-      "bytes": 1733,
+      "bytes": 1925,
       "exists": true,
       "kind": "release_support",
       "path": "src/formalism/source.py",
-      "sha256": "a440606bd21b018a14f20c6d6f72f8b0d0653f2a7eaa3f9ca6c96d5d1729e04d"
+      "sha256": "70538f1dcc3a438c88589ca34b647d5c21136f4525362677279d86e554291967"
     },
     {
       "bytes": 11731,
@@ -3178,11 +3178,11 @@
       "sha256": "46473ff1c33fd6f4a3079ca187ec794e3ed220faf266e6081a9b142dc9b61dd7"
     },
     {
-      "bytes": 140347,
+      "bytes": 142523,
       "exists": true,
       "kind": "release_support",
       "path": "src/gates/validation.py",
-      "sha256": "b79ab28ad577f3ae431571eeeb49eda78b7c560dd6be48110d9d8890d05352d0"
+      "sha256": "fb306fd12ba409d9f6ab978c82edca33cab28b934483372ae84819df773a886d"
     },
     {
       "bytes": 872,
@@ -3766,11 +3766,11 @@
       "sha256": "da4d0e801b4495138274f0a9c2de1ace637fb6228c5f07afeb2466b03cc28a01"
     },
     {
-      "bytes": 32348,
+      "bytes": 32465,
       "exists": true,
       "kind": "release_support",
       "path": "tests/test_formalism.py",
-      "sha256": "df2efdda03e09ef6b66f0ac767a35a3fe5ab5c1e4c77b5be28af68d8df8e0a61"
+      "sha256": "76ff32b6fbbf19cc08e64ca712d13fc8a02b682c67d30ce7d3f7b19bd3cdc3bb"
     },
     {
       "bytes": 11661,
@@ -3815,18 +3815,18 @@
       "sha256": "049ba3dafab06cb362b51402cc87aa69795d292251ce4d1106fdc7d888a0a7cc"
     },
     {
-      "bytes": 54384,
+      "bytes": 56350,
       "exists": true,
       "kind": "release_support",
       "path": "tests/test_practice_and_chain.py",
-      "sha256": "f91c1c919b7d85e39797385a6e069289e88df412d240b92eb2cf9d8f6aa9823b"
+      "sha256": "61f43976725d0bb0aea6e74ff40b5cd467d27c69ad3afc3d26edc0b7d57a39e3"
     },
     {
-      "bytes": 17222,
+      "bytes": 17559,
       "exists": true,
       "kind": "release_support",
       "path": "tests/test_release_contracts.py",
-      "sha256": "870ef6c25353201784bdcfef91d58f4e86037018b1b08562efbfd5335ac06ee3"
+      "sha256": "098cc5181e746d06f0b93b9088f9defc452648b8b382e15bd8bdcade28b8e91a"
     },
     {
       "bytes": 5713,

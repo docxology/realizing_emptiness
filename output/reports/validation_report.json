@@ -279,6 +279,7 @@
     "future_public_archive_and_independent_reproduction_blocked": true,
     "general_measurement_cover_polytope_audit_ok": true,
     "generated_outputs_manifested": true,
+    "generated_outputs_no_absolute_paths": true,
     "gnn_categorical_sources_match": true,
     "gnn_model_audit_ok": true,
     "hydrated_tokens_resolved": true,
@@ -437,7 +438,7 @@
     "visual_caption_audit_ok": true,
     "visual_style_audit_ok": true
   },
-  "passed": 435,
+  "passed": 436,
   "schema": "realizing_emptiness.validation_report.v1",
-  "total": 435
+  "total": 436
 }

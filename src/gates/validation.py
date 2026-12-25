@@ -494,6 +494,54 @@ def _exists(project_root: Path, relative: str) -> bool:
     return (project_root / relative).exists()
 
 
+_ABSOLUTE_MACHINE_PATH = re.compile(r"^(?:/Users/|/Volumes/|/home/|/private/|/tmp/|/var/|[A-Za-z]:\\)")
+
+
+def _contains_absolute_machine_path(value: Any) -> bool:
+    if isinstance(value, str):
+        return bool(_ABSOLUTE_MACHINE_PATH.match(value))
+    if isinstance(value, dict):
+        return any(_contains_absolute_machine_path(item) for item in value.values())
+    if isinstance(value, list):
+        return any(_contains_absolute_machine_path(item) for item in value)
+    return False
+
+
+def _generated_json_has_no_absolute_paths(project_root: Path) -> bool:
+    for folder in (project_root / "output" / "data", project_root / "output" / "reports"):
+        if not folder.exists():
+            continue
+        for path in sorted(folder.glob("*.json")):
+            try:
+                payload = json.loads(
+                    path.read_text(encoding="utf-8"),
+                    parse_constant=_reject_json_constant,
+                    parse_float=_finite_json_float,
+                )
+            except (OSError, UnicodeError, ValueError):
+                return False
+            if _contains_absolute_machine_path(payload):
+                return False
+    return True
+
+
+def _saved_validation_report_matches_current_checks(project_root: Path, current_checks: dict[str, bool]) -> bool:
+    if not (project_root / "output/reports/validation_report.json").exists():
+        return True
+    saved_report = _load_json(project_root, "output/reports/validation_report.json")
+    saved_checks = saved_report.get("checks", {})
+    saved_checks_without_self = {
+        name: value for name, value in saved_checks.items() if name != "validation_report_matches_current_checks"
+    }
+    return (
+        saved_report.get("schema") == "realizing_emptiness.validation_report.v1"
+        and saved_checks_without_self == current_checks
+        and saved_report.get("total") in {len(current_checks), len(current_checks) + 1}
+        and saved_report.get("passed") == sum(1 for value in saved_checks.values() if value)
+        and saved_report.get("all_passed") == all(saved_checks.values())
+    )
+
+
 def _release_file_fingerprints(payload: dict[str, Any]) -> dict[str, tuple[bool, str | None, int | None]]:
     return {
         str(row.get("path", "")): (
@@ -728,7 +776,7 @@ def _permutation_metadata_matches(audit: dict[str, Any]) -> bool:
     )
 
 
-def validate_outputs(project_root: Path) -> dict[str, bool]:
+def validate_outputs(project_root: Path, *, include_report_self_check: bool = True) -> dict[str, bool]:
     """Return named output checks."""
     checks: dict[str, bool] = {}
     for schema_relative, target_relative, kind in SCHEMA_TARGETS:
@@ -763,6 +811,7 @@ def validate_outputs(project_root: Path) -> dict[str, bool]:
     generated_paths.discard("output/reports/manuscript_composition.json")
     generated_paths.discard("output/figures/figure_registry.json")
     checks["generated_outputs_manifested"] = generated_paths <= manifest_paths
+    checks["generated_outputs_no_absolute_paths"] = _generated_json_has_no_absolute_paths(project_root)
     for schema_relative, target_relative, kind in SCHEMA_TARGETS:
         checks[f"schema_valid:{target_relative}"] = _schema_check(project_root, schema_relative, target_relative, kind)
     saved_contract_registry = _load_json(project_root, "output/data/artifact_contract_registry.json")
@@ -2032,28 +2081,20 @@ def validate_outputs(project_root: Path) -> dict[str, bool]:
         and checks["external_review_response_gates_resolve"] is True
     )
     current_checks = dict(checks)
-    validation_report_path = project_root / "output/reports/validation_report.json"
-    saved_report = _load_json(project_root, "output/reports/validation_report.json")
-    saved_checks = saved_report.get("checks", {})
-    saved_checks_without_self = {
-        name: value for name, value in saved_checks.items() if name != "validation_report_matches_current_checks"
-    }
-    saved_report_current = (
-        saved_report.get("schema") == "realizing_emptiness.validation_report.v1"
-        and saved_checks_without_self == current_checks
-        and saved_report.get("total") in {len(current_checks), len(current_checks) + 1}
-        and saved_report.get("passed") == sum(1 for value in saved_checks.values() if value)
-        and saved_report.get("all_passed") == all(saved_checks.values())
-    )
-    checks["validation_report_matches_current_checks"] = (
-        not validation_report_path.exists() or saved_report_current
-    )
+    if include_report_self_check:
+        checks["validation_report_matches_current_checks"] = _saved_validation_report_matches_current_checks(
+            project_root, current_checks
+        )
     return checks
 
 
 def write_validation_report(project_root: Path) -> Path:
     """Write validation report to output/reports."""
-    checks = validate_outputs(project_root)
+    current_checks = validate_outputs(project_root, include_report_self_check=False)
+    path = project_root / "output" / "reports" / "validation_report.json"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    checks = dict(current_checks)
+    checks["validation_report_matches_current_checks"] = True
     payload = {
         "schema": "realizing_emptiness.validation_report.v1",
         "checks": checks,
@@ -2061,9 +2102,17 @@ def write_validation_report(project_root: Path) -> Path:
         "total": len(checks),
         "all_passed": all(checks.values()),
     }
-    path = project_root / "output" / "reports" / "validation_report.json"
-    path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    if not _saved_validation_report_matches_current_checks(project_root, current_checks):
+        checks["validation_report_matches_current_checks"] = False
+        payload = {
+            "schema": "realizing_emptiness.validation_report.v1",
+            "checks": checks,
+            "passed": sum(1 for value in checks.values() if value),
+            "total": len(checks),
+            "all_passed": all(checks.values()),
+        }
+        path.write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     return path
 
 
