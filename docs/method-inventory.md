@@ -155,19 +155,22 @@
 | src/gates/validation.py | 421 | function | `matches` | No docstring. |
 | src/gates/validation.py | 475 | function | `_load_json` | No docstring. |
 | src/gates/validation.py | 493 | function | `_exists` | No docstring. |
-| src/gates/validation.py | 497 | function | `_release_file_fingerprints` | No docstring. |
-| src/gates/validation.py | 509 | function | `_load_yaml` | No docstring. |
-| src/gates/validation.py | 514 | function | `_model_from_audit_row` | No docstring. |
-| src/gates/validation.py | 521 | function | `_pymdp_trace_math_ok` | No docstring. |
-| src/gates/validation.py | 584 | function | `_pymdp_runtime_log_ok` | No docstring. |
-| src/gates/validation.py | 620 | function | `_valid_schema` | No docstring. |
-| src/gates/validation.py | 630 | function | `_schema_check` | No docstring. |
-| src/gates/validation.py | 645 | function | `_subsection_anchor_audit` | No docstring. |
-| src/gates/validation.py | 698 | function | `_permutation_metadata_matches` | No docstring. |
-| src/gates/validation.py | 731 | function | `validate_outputs` | Return named output checks. |
-| src/gates/validation.py | 2054 | function | `write_validation_report` | Write validation report to output/reports. |
-| src/gates/validation.py | 2070 | function | `_tracked_doc_paths` | Return the documentation files governed by the contract. |
-| src/gates/validation.py | 2077 | function | `check_documentation_contract` | Check project docs for stale identity, machine paths, orphans, and broken links. |
+| src/gates/validation.py | 500 | function | `_contains_absolute_machine_path` | No docstring. |
+| src/gates/validation.py | 510 | function | `_generated_json_has_no_absolute_paths` | No docstring. |
+| src/gates/validation.py | 528 | function | `_saved_validation_report_matches_current_checks` | No docstring. |
+| src/gates/validation.py | 545 | function | `_release_file_fingerprints` | No docstring. |
+| src/gates/validation.py | 557 | function | `_load_yaml` | No docstring. |
+| src/gates/validation.py | 562 | function | `_model_from_audit_row` | No docstring. |
+| src/gates/validation.py | 569 | function | `_pymdp_trace_math_ok` | No docstring. |
+| src/gates/validation.py | 632 | function | `_pymdp_runtime_log_ok` | No docstring. |
+| src/gates/validation.py | 668 | function | `_valid_schema` | No docstring. |
+| src/gates/validation.py | 678 | function | `_schema_check` | No docstring. |
+| src/gates/validation.py | 693 | function | `_subsection_anchor_audit` | No docstring. |
+| src/gates/validation.py | 746 | function | `_permutation_metadata_matches` | No docstring. |
+| src/gates/validation.py | 779 | function | `validate_outputs` | Return named output checks. |
+| src/gates/validation.py | 2091 | function | `write_validation_report` | Write validation report to output/reports. |
+| src/gates/validation.py | 2119 | function | `_tracked_doc_paths` | Return the documentation files governed by the contract. |
+| src/gates/validation.py | 2126 | function | `check_documentation_contract` | Check project docs for stale identity, machine paths, orphans, and broken links. |
 | src/modeling/audit.py | 28 | function | `_digest` | No docstring. |
 | src/modeling/audit.py | 32 | function | `_file_hash` | No docstring. |
 | src/modeling/audit.py | 36 | function | `_upstream` | No docstring. |

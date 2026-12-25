@@ -8,8 +8,8 @@ from gates.validation import validate_outputs, write_validation_report
 
 
 def main() -> int:
-    checks = validate_outputs(PROJECT_ROOT)
     write_validation_report(PROJECT_ROOT)
+    checks = validate_outputs(PROJECT_ROOT)
     failed = [name for name, ok in checks.items() if not ok]
     if failed:
         print("Failed checks:")

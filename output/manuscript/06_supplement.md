@@ -316,7 +316,7 @@ This final supplement section is the meta-manuscript record. It collects the rep
 
 ### Reproducibility Gates {#sec:supplement-reproducibility-gates}
 
-The local chain runs formalism generation, boundary-agent simulation, BMR sweeps, sensitivity sweeps, criticality and practice maps, figure generation, sheaf composition, dashboard and review-response hardening, variable hydration, post-hydration hash refresh, and output validation in a fixed order. The validation report records `435` passing output checks across `435` total checks after the latest full-chain run.
+The local chain runs formalism generation, boundary-agent simulation, BMR sweeps, sensitivity sweeps, criticality and practice maps, figure generation, sheaf composition, dashboard and review-response hardening, variable hydration, post-hydration hash refresh, and output validation in a fixed order. The validation report records `436` passing output checks across `436` total checks after the latest full-chain run.
 
 The gates are fail-closed and cover the full surface, one family per check:
 

@@ -241,6 +241,10 @@ def test_chain_bootstraps_without_existing_outputs(pytestconfig, tmp_path: Path)
     checks = validate_outputs(work)
     assert all(checks.values()), [name for name, ok in checks.items() if not ok]
     assert variables["VALIDATION_PASS_COUNT"] == variables["VALIDATION_TOTAL_COUNT"] == len(checks)
+    registry_path = work / "output/data/formalism_registry.json"
+    registry = json.loads(registry_path.read_text(encoding="utf-8"))
+    assert registry["source_hash"]["path"] == "docs/There_is_no_self_evidence_Sandved-Smith_2026.pdf"
+    assert registry_path.read_bytes() == (root / "output/data/formalism_registry.json").read_bytes()
 
 
 def _release_project(tmp_path: Path) -> Path:

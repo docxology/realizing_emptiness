@@ -12,6 +12,8 @@
 
 | Script | Delegates to | Primary outputs |
 | --- | --- | --- |
+| `run_full_chain.py` | ordered producer sequence | initializes the release manifest and runs every script in chain order |
+| `generate_gnn_models.py` | `modeling.audit` | `output/data/gnn_model_audit.json` |
 | `generate_formalisms.py` | `formalism.claim_crosswalk`, `formalism.equations`, `formalism.governance`, `formalism.manuscript`, `formalism.scholarship`, `formalism.source`, `formalism.stress`, `gates.contracts` | `output/data/formalism_registry.json`, `equation_audit.json`, `source_claim_crosswalk.json`, governance/contract artifacts |
 | `simulate_boundary_agents.py` | `simulation.pymdp_profiles`, `simulation.qrf_env`, `simulation.stochastic`, `simulation.compassion_scope` | QRF boundary/ledger, pymdp profile + policy trace, stochastic ensemble, compassion-scope artifacts |
 | `generate_quantum_surrogates.py` | `simulation.quantum_surrogates` | finite quantum-information artifacts |
@@ -32,6 +34,7 @@
 
 ## Chain order (run_full_chain.py)
 
+0. `generate_gnn_models.py`
 1. `generate_formalisms.py`
 2. `simulate_boundary_agents.py`
 3. `generate_quantum_surrogates.py`

@@ -14,7 +14,7 @@ import yaml
 from gates.roadmap import build_roadmap_todo_audit, build_validation_dependency_graph
 from gates.contracts import build_artifact_contract_registry
 from gates.manuscript import build_cover_graphical_abstract_audit, build_figure_placement_audit, build_figure_reuse_audit, build_manuscript_reference_audit
-from gates.validation import check_documentation_contract, validate_outputs
+from gates.validation import check_documentation_contract, validate_outputs, write_validation_report
 from practice.protocols import practice_protocol_map
 from visualizations.dashboard import build_artifact_dashboard_payload, write_artifact_dashboard
 from visualizations.figures import _measure_layout, boundary_use_ontology_verdicts, generate_all_figures, separation_prior_lifecycle
@@ -64,6 +64,23 @@ def test_practice_protocols_are_bounded() -> None:
     assert payload["allow_user_facing_claims"] is False
     assert payload["all_have_safety_boundaries"] is True
     assert payload["protocol_count"] == 3
+
+
+def test_scripts_agents_inventory_and_chain_order_match_runner(pytestconfig) -> None:
+    root: Path = pytestconfig.realizing_emptiness_root
+    text = (root / "scripts" / "AGENTS.md").read_text(encoding="utf-8")
+    inventory_section = text.split("## Script inventory", 1)[1].split("## Chain order", 1)[0]
+    inventory = set(re.findall(r"^\| `([^`]+\.py)` \|", inventory_section, flags=re.MULTILINE))
+    expected_scripts = {
+        path.name for path in (root / "scripts").glob("*.py") if path.name != "_bootstrap.py"
+    }
+    assert inventory == expected_scripts
+
+    chain_section = text.split("## Chain order", 1)[1].split("Respect ordering", 1)[0]
+    chain = re.findall(r"^\d+\. `([^`]+\.py)`$", chain_section, flags=re.MULTILINE)
+    runner_text = (root / "scripts" / "run_full_chain.py").read_text(encoding="utf-8")
+    runner_commands = re.findall(r'"scripts/([a-z0-9_]+\.py)"', runner_text)
+    assert chain == runner_commands
 
 
 def test_full_chain_and_output_validation(pytestconfig) -> None:
@@ -844,7 +861,22 @@ def test_validate_outputs_flips_specific_check_on_targeted_corruption(pytestconf
     validation_report_path.write_text(json.dumps(stale_report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     after_stale_report = validate_outputs(work)
     assert after_stale_report["validation_report_matches_current_checks"] is False
+    write_validation_report(work)
+    recovered = validate_outputs(work)
+    assert all(recovered.values()), [name for name, ok in recovered.items() if not ok]
+    recovered_report = json.loads(validation_report_path.read_text(encoding="utf-8"))
+    assert recovered_report["all_passed"] is True
+    assert recovered_report["checks"]["validation_report_matches_current_checks"] is True
     shutil.copy2(root / "output" / "reports" / "validation_report.json", validation_report_path)
+
+    # Absolute machine paths in generated JSON must fail the portability gate.
+    compassion_leak = work / "output" / "data" / "compassion_scope_audit.json"
+    leak_payload = json.loads(compassion_leak.read_text(encoding="utf-8"))
+    leak_payload["leaked_checkout_path"] = "/Users/maintainer/realizing_emptiness"
+    compassion_leak.write_text(json.dumps(leak_payload), encoding="utf-8")
+    after_absolute_path = validate_outputs(work)
+    assert after_absolute_path["generated_outputs_no_absolute_paths"] is False
+    shutil.copy2(root / "output" / "data" / "compassion_scope_audit.json", compassion_leak)
 
     # (a) Delete one expected figure (existence-only checked) -> exactly its existence check flips.
     target = "output/figures/criticality_signatures.png"
