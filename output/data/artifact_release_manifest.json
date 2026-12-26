@@ -24,7 +24,7 @@
   "excluded_self_from_hashes": [
     "output/data/artifact_release_manifest.json"
   ],
-  "file_count": 527,
+  "file_count": 538,
   "files": [
     {
       "artifact_id": "artifact_dashboard",
@@ -1281,11 +1281,11 @@
       "sha256": "f109a624b216e33086f83a953229f7d5fb00cfd2bd6e1ae95027616cfac3547b"
     },
     {
-      "bytes": 850,
+      "bytes": 1073,
       "exists": true,
       "kind": "release_support",
       "path": "codemeta.json",
-      "sha256": "d3e9ebcb97f142914081ac81f2e3b9785bbb91e60ae54f7b9a7e9e63b3c44804"
+      "sha256": "12005750a3eb1ef108c9894a1abf7fc1fe619a8359a1d7ff55c93203a9519dbc"
     },
     {
       "bytes": 432,
@@ -1351,11 +1351,11 @@
       "sha256": "b01a05541fc4ab5190b4903d102f0dde670af267693cef216cb828e9cd146660"
     },
     {
-      "bytes": 6399,
+      "bytes": 6536,
       "exists": true,
       "kind": "release_support",
       "path": "docs/README.md",
-      "sha256": "b1623d7c894f46debe4f77d157c575537625c0a8b4184dbb29ea450297bfbf24"
+      "sha256": "4c30c5fb02a00866137fe2891b5d96c6908a22600e601ec46c38c2a6b2d0d96d"
     },
     {
       "bytes": 7026,
@@ -1377,6 +1377,20 @@
       "kind": "release_support",
       "path": "docs/api-contracts.md",
       "sha256": "0f4139002985853fbafc6c874fbf12f5cf0e3d07c236f6d766a1963c73e6cdf4"
+    },
+    {
+      "bytes": 236,
+      "exists": true,
+      "kind": "release_support",
+      "path": "docs/api/README.md",
+      "sha256": "6e792eb7c71d7c301370ebd596b9e9293e32179a2c96fc70d03119ccde7e5ec7"
+    },
+    {
+      "bytes": 654,
+      "exists": true,
+      "kind": "release_support",
+      "path": "docs/api/index.md",
+      "sha256": "13366bbe587e11569b2143ae26c7b354eed47d4978112cc8caec54d89b3b2ade"
     },
     {
       "bytes": 7190,
@@ -1491,6 +1505,13 @@
       "sha256": "461c98af2452ec5e570723531b033b8dcd1deb331a256d8f52558a5100a7bbc1"
     },
     {
+      "bytes": 966,
+      "exists": true,
+      "kind": "release_support",
+      "path": "docs/documentation-index.md",
+      "sha256": "e9610a345b277abc5b3c135efbdba9e89d4db8ef9e674e65a7236a4b6268cccc"
+    },
+    {
       "bytes": 5862,
       "exists": true,
       "kind": "release_support",
@@ -1517,6 +1538,34 @@
       "kind": "release_support",
       "path": "docs/gnn-modeling.md",
       "sha256": "dcc706451276f1a3aaebb7928ecc2687bad4bbec28e6d206852b0a30ace1f5d5"
+    },
+    {
+      "bytes": 675,
+      "exists": true,
+      "kind": "release_support",
+      "path": "docs/guides/getting-started.md",
+      "sha256": "434411038e181b87b891c38b8b6e2cc1882ca85c36aa3b7a3f0cae90dd953e1c"
+    },
+    {
+      "bytes": 569,
+      "exists": true,
+      "kind": "release_support",
+      "path": "docs/guides/manuscript-rendering.md",
+      "sha256": "e28422add036b4f5cca30125d39444094ef754466229ec0e1b3d1add16f16640"
+    },
+    {
+      "bytes": 349,
+      "exists": true,
+      "kind": "release_support",
+      "path": "docs/guides/testing.md",
+      "sha256": "50e0e85b10a5f9a311c3c877ba70773c0b72cdaf60837320be709de2ec840422"
+    },
+    {
+      "bytes": 460,
+      "exists": true,
+      "kind": "release_support",
+      "path": "docs/guides/versioning-and-releases.md",
+      "sha256": "29bea311b01ccb81dc04bced801686ffe7a2ef7a6839caa8fcf019a0192d3ba3"
     },
     {
       "bytes": 3372,
@@ -1596,11 +1645,18 @@
       "sha256": "8a37ad4fea662ef2f78cbab800a74f4315d7412ebc89a9e4d0756d3ca869155f"
     },
     {
-      "bytes": 1048,
+      "bytes": 1161,
       "exists": true,
       "kind": "release_support",
       "path": "docs/manuscript/config.yaml",
-      "sha256": "0b6f50cd1ddb6fe961d2ef295c1b754a155c573b99cd404566739abe67b469c5"
+      "sha256": "05380df695a23506c95c0dc9976dc042e87f0b9c69c80193d3050c3d56836ad3"
+    },
+    {
+      "bytes": 137,
+      "exists": true,
+      "kind": "release_support",
+      "path": "docs/manuscript/figures/README.md",
+      "sha256": "cdea6c5117f1eff49bc0d39702832e0a4258f27eb31a7e5ba996e7eca2569be8"
     },
     {
       "bytes": 430,
@@ -2079,6 +2135,20 @@
       "sha256": "adf536dce63923148cf9751ff6d40a4a143bcf0768f2a32b77cf4d8fb0c5f176"
     },
     {
+      "bytes": 405,
+      "exists": true,
+      "kind": "release_support",
+      "path": "docs/releases/v3.0.1.md",
+      "sha256": "1ce013390b5cffd4e8772ee5033c980738a48befea4f5997eccacb4617cc6f3d"
+    },
+    {
+      "bytes": 9253,
+      "exists": true,
+      "kind": "release_support",
+      "path": "docs/repository-standard.md",
+      "sha256": "b9231457ae6d3b4c3af8c4f32f0e332b118bdacee738e0b328ed30968d1dee44"
+    },
+    {
       "bytes": 13889,
       "exists": true,
       "kind": "release_support",
@@ -2119,6 +2189,13 @@
       "kind": "release_support",
       "path": "docs/validation-contract.md",
       "sha256": "fdf190b0e873ebe0d171c13c9dc209bf8152f725de903835ea961933fbd2c9fd"
+    },
+    {
+      "bytes": 894,
+      "exists": true,
+      "kind": "release_support",
+      "path": "docs/verification.md",
+      "sha256": "5284b970913e65486d665ca689b3822e74ca7c542d713b0a1fe10917eb04e6c6"
     },
     {
       "bytes": 8991,
