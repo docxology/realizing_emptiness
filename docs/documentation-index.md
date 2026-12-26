@@ -5,7 +5,7 @@ Generated/curated index for `Realizing Emptiness` documentation.
 | Document | Purpose |
 | --- | --- |
 | [`docs/AGENTS.md`](AGENTS.md) | Documentation source |
-| [`CHANGELOG.md`](CHANGELOG.md) | Documentation source |
+| [`CHANGELOG.md`](../CHANGELOG.md) | Documentation source |
 | [`docs/DESIGN.md`](DESIGN.md) | Documentation source |
 | [`docs/ISA.md`](ISA.md) | Documentation source |
 | [`docs/README.md`](README.md) | Documentation source |

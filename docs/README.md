@@ -23,7 +23,7 @@ physical-qFEP evidence.
 - [Visual design contract](DESIGN.md)
 - [Project ISA](ISA.md)
 - [Maintenance backlog](TODO.md)
-- [Release changelog](CHANGELOG.md)
+- [Release changelog](../CHANGELOG.md)
 
 ## Concepts
 
