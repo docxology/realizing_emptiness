@@ -1,4 +1,5 @@
 project:
+  partition: personal
   name: Realizing Emptiness
 tasks:
 - id: re-3
