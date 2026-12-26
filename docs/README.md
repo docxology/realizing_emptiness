@@ -18,6 +18,9 @@ physical-qFEP evidence.
 
 ## Start here
 
+- [Documentation index](documentation-index.md)
+- [Repository standard](repository-standard.md)
+- [Verification record](verification.md)
 - [Manuscript source and composition](manuscript/README.md)
 - [Developer guides](developer/README.md)
 - [Visual design contract](DESIGN.md)

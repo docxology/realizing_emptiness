@@ -15,7 +15,7 @@
     }
   ],
   "codeRepository": "https://github.com/docxology/realizing_emptiness",
-  "dateModified": "2026-11-28",
+  "dateModified": "2026-12-26",
   "keywords": [
     "active inference",
     "emptiness",
@@ -26,6 +26,6 @@
   ],
   "license": "https://spdx.org/licenses/MIT",
   "name": "Realizing Emptiness",
-  "version": "3.0.1"
+  "version": "3.0.1",
+  "description": "Source-faithful, fully reproducible software operationalizing the formalisms of \"There is no self-evidence: A physics of emptiness realisation\" (Sandved-Smith, Fields, Doctor, Laukkonen & Hohwy, 2026)."
 }
-
