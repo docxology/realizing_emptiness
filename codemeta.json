@@ -1,7 +1,6 @@
 {
   "@context": "https://doi.org/10.5063/schema/codemeta-2.0",
   "@type": "SoftwareSourceCode",
-  "identifier": "https://github.com/docxology/realizing_emptiness/releases/tag/v3.0.1",
   "author": [
     {
       "@id": "https://orcid.org/0000-0001-6232-9096",
@@ -16,6 +15,8 @@
   ],
   "codeRepository": "https://github.com/docxology/realizing_emptiness",
   "dateModified": "2026-11-28",
+  "description": "Research software for realizing emptiness and active-inference modeling studies.",
+  "identifier": "https://github.com/docxology/realizing_emptiness/releases/tag/v3.0.1",
   "keywords": [
     "active inference",
     "emptiness",
@@ -24,8 +25,7 @@
     "pymdp",
     "Generalized Notation Notation"
   ],
-  "license": "https://spdx.org/licenses/MIT",
+  "license": "MIT",
   "name": "Realizing Emptiness",
   "version": "3.0.1"
 }
-
