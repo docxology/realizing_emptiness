@@ -3052,11 +3052,11 @@
       "sha256": "8ffdb3fd742c6e48e892b94aea8e52ad8320ca88c9a765a3f38c128bc885c564"
     },
     {
-      "bytes": 1269,
+      "bytes": 1292,
       "exists": true,
       "kind": "release_support",
       "path": "src/formalism/__init__.py",
-      "sha256": "f040f47ac85821cc1f2bbd6375e7f125215ff26b0c2e0d76cba2e876526f9604"
+      "sha256": "b4aa550a1c3d9b0fe467cac9d084c1f96989f927aac38ad369f04a8689766dd6"
     },
     {
       "bytes": 15837,

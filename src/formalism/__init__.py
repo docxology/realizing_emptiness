@@ -1,5 +1,7 @@
 """Formal data models and equation registry."""
 
+__version__ = "3.0.1"
+
 from .claim_context import build_claim_context_ledger
 from .claim_redteam import build_claim_redteam_audit
 from .equations import EquationSurrogate, evaluate_equation_surrogates, equation_registry
