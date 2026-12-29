@@ -6,6 +6,12 @@ All notable changes to `realizing_emptiness` are documented here. The format fol
 
 ## [Unreleased]
 
+### Fixed
+
+- Include methods, results, and the supplement in both manuscript render
+  lists and verify the section order against the sheaf during composition.
+- Refresh the release manifest for the task configuration and changed inputs.
+
 ## [3.0.1] - 2026-12-26
 
 ### Added

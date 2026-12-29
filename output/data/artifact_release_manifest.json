@@ -1547,11 +1547,11 @@
       "sha256": "434411038e181b87b891c38b8b6e2cc1882ca85c36aa3b7a3f0cae90dd953e1c"
     },
     {
-      "bytes": 569,
+      "bytes": 1129,
       "exists": true,
       "kind": "release_support",
       "path": "docs/guides/manuscript-rendering.md",
-      "sha256": "e28422add036b4f5cca30125d39444094ef754466229ec0e1b3d1add16f16640"
+      "sha256": "c1f7fde0f0daa7c92f3a210a70d875bf773d8620aa5c0fdd89f80056f60e8e38"
     },
     {
       "bytes": 349,
@@ -1638,18 +1638,18 @@
       "sha256": "d7934120cd4561103f96d7f9eeee828c7421f3d01e13bf267afff96a72ce1109"
     },
     {
-      "bytes": 4259,
+      "bytes": 4537,
       "exists": true,
       "kind": "release_support",
       "path": "docs/manuscript/README.md",
-      "sha256": "8a37ad4fea662ef2f78cbab800a74f4315d7412ebc89a9e4d0756d3ca869155f"
+      "sha256": "7248597024bc9453d9d6c683e949ab5ccd6a64e8deb72c189e89b3ab8259135b"
     },
     {
-      "bytes": 1161,
+      "bytes": 1218,
       "exists": true,
       "kind": "release_support",
       "path": "docs/manuscript/config.yaml",
-      "sha256": "05380df695a23506c95c0dc9976dc042e87f0b9c69c80193d3050c3d56836ad3"
+      "sha256": "7e101fc8721593840ee08b24d55e202072dc4672f2add33c9487396b417ad555"
     },
     {
       "bytes": 137,
@@ -2191,11 +2191,11 @@
       "sha256": "fdf190b0e873ebe0d171c13c9dc209bf8152f725de903835ea961933fbd2c9fd"
     },
     {
-      "bytes": 894,
+      "bytes": 1149,
       "exists": true,
       "kind": "release_support",
       "path": "docs/verification.md",
-      "sha256": "5284b970913e65486d665ca689b3822e74ca7c542d713b0a1fe10917eb04e6c6"
+      "sha256": "89b0873ce1ca440feccc9d99b50893aeb83b462f0f603cc4b95801621541f220"
     },
     {
       "bytes": 8991,
@@ -3080,11 +3080,11 @@
       "sha256": "2e34b1f2be1faf583b5d04fd918baf07c11d9cbb846545ec508afb712c8eb443"
     },
     {
-      "bytes": 5973,
+      "bytes": 6766,
       "exists": true,
       "kind": "release_support",
       "path": "src/formalism/compose.py",
-      "sha256": "e7559d9d7feeee3248e7e48c8dff235738a084ec7244d3fc3885a44eeb6ea8e0"
+      "sha256": "7e3692b1d450f9277b2a71d9fb8d516529f29acf5e69b61ffc043e50db66b109"
     },
     {
       "bytes": 17009,
@@ -3815,11 +3815,11 @@
       "sha256": "e1c98c38d3e7d4824bafd76ccbdc88ca10918205b7be0df80526bf557115f05e"
     },
     {
-      "bytes": 1988,
+      "bytes": 2010,
       "exists": true,
       "kind": "release_support",
       "path": "tasks.yaml",
-      "sha256": "3b34a595f2df7264b50c17abd6a3d2d65f9f8ff4fa738f545c42be578fb373d8"
+      "sha256": "8434fee6493e17854d6451d410da648d0e416bede767ec1419b4c7670ce92c39"
     },
     {
       "bytes": 1505,
@@ -3885,11 +3885,11 @@
       "sha256": "a63b34d1c9781c22a2b8da955f6da66134633058b049582a5dcc4358dfe0aef3"
     },
     {
-      "bytes": 1729,
+      "bytes": 4726,
       "exists": true,
       "kind": "release_support",
       "path": "tests/test_manuscript_contract.py",
-      "sha256": "049ba3dafab06cb362b51402cc87aa69795d292251ce4d1106fdc7d888a0a7cc"
+      "sha256": "12f3df35beeb3a45b084fad4379aae22e21a34c6e938b5e72b9bd1fc64969fb7"
     },
     {
       "bytes": 56350,
@@ -3899,11 +3899,11 @@
       "sha256": "61f43976725d0bb0aea6e74ff40b5cd467d27c69ad3afc3d26edc0b7d57a39e3"
     },
     {
-      "bytes": 17559,
+      "bytes": 18159,
       "exists": true,
       "kind": "release_support",
       "path": "tests/test_release_contracts.py",
-      "sha256": "098cc5181e746d06f0b93b9088f9defc452648b8b382e15bd8bdcade28b8e91a"
+      "sha256": "8349e133f4e7f0b8476f2d958e4fa05361278689b47fafca2fcd5d17f439bdef"
     },
     {
       "bytes": 5713,

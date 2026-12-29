@@ -78,8 +78,12 @@ belong only in the supplement.
 3. Keep the claim ceiling and acronym-at-first-use rules intact; honor the
    figure and subsection-title gates in `AGENTS.md`.
 
-Adjacent files in this folder: `config.yaml` (paper metadata), `preamble.md`
-(title-page cover include), `references.bib`, and `99_references.md`.
+The render order in `config.yaml` follows the seven composed sections in
+`sheaf/manifest.yaml`, then the separately authored `99_references.md`.
+Strict composition checks that order. The methods, results, and supplement
+contain variable tokens until hydration. Render the eight files listed in
+`output/manuscript/config.yaml` from that directory after hydration.
+See the [rendering guide](../guides/manuscript-rendering.md).
 
 The hydrated files under `output/manuscript/` are a generated rendering
 input. The hydrator reads this canonical directory, resolves variables against
