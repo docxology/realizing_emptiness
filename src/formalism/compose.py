@@ -51,7 +51,19 @@ def compose(project_root: Path, validate_only: bool = False, strict: bool = Fals
     sections = manifest["sections"]
     coverage_rows = []
     issues = []
-    fragment_root = project_root / "docs" / "manuscript" / "sections"
+    manuscript = project_root / "docs" / "manuscript"
+    # References are authored separately from the composed sheaf sections.
+    expected_files = [section["output"] for section in sections] + ["99_references.md"]
+    try:
+        config = yaml.safe_load((manuscript / "config.yaml").read_text(encoding="utf-8"))
+        if not isinstance(config, dict) or config.get("files") != expected_files:
+            issues.append(f"config.yaml files must follow manuscript order: {expected_files}")
+    except (OSError, UnicodeError, yaml.YAMLError) as error:
+        issues.append(f"cannot read manuscript config.yaml: {error}")
+    references = manuscript / "99_references.md"
+    if not references.is_file() or not references.read_text(encoding="utf-8").strip():
+        issues.append("missing or empty 99_references.md")
+    fragment_root = manuscript / "sections"
     selected_fragments = {fragment_root / section["id"] / f"{track}.md"
                           for section in sections for track in section["tracks"]}
     for fragment in sorted(fragment_root.glob("*/*.md")):

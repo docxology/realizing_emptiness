@@ -260,6 +260,19 @@ def _release_project(tmp_path: Path) -> Path:
     return tmp_path
 
 
+def test_release_manifest_binds_the_task_configuration(pytestconfig) -> None:
+    from formalism.review_response_release import RELEASE_MANIFEST_PATH
+
+    root = pytestconfig.realizing_emptiness_root
+    content = (root / "tasks.yaml").read_bytes()
+    recorded = json.loads((root / RELEASE_MANIFEST_PATH).read_text(encoding="utf-8"))
+    rows = [row for row in recorded["files"] if row["path"] == "tasks.yaml"]
+    assert len(rows) == 1
+    assert rows[0]["kind"] == "release_support"
+    assert rows[0]["bytes"] == len(content)
+    assert rows[0]["sha256"] == hashlib.sha256(content).hexdigest()
+
+
 def test_release_manifest_drift_is_empty_for_a_fresh_manifest(tmp_path: Path) -> None:
     from formalism.review_response_release import release_manifest_drift
 

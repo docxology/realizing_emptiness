@@ -41,6 +41,9 @@ testing:
 files:
   - 00_abstract.md
   - 01_introduction.md
+  - 02_methods.md
+  - 03_results.md
   - 04_discussion.md
   - 05_conclusion.md
+  - 06_supplement.md
   - 99_references.md
